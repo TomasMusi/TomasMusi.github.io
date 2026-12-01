@@ -1,18 +1,27 @@
 import { m, useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, useState } from 'react'
-import { attHack2026, awards, juniorHack, rakathon, ui, type T } from '../content'
+import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type T } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
 import { SectionHead } from './Section'
 
-const stack = [
+// `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
+type StackItem = { src: string; rotate: number; x: number; position?: string }
+
+const hjbStack: StackItem[] = [
+  { src: 'hjb-hall', rotate: -6, x: -18 },
+  { src: 'hjb-talk', rotate: 4, x: 22 },
+  { src: 'hjb-mentor', rotate: -2, x: 0, position: '76% 50%' },
+]
+
+const rakathonStack: StackItem[] = [
   { src: 'pitch-2', rotate: -6, x: -18 },
   { src: 'teamwork', rotate: 4, x: 22 },
   { src: 'finalists', rotate: -2, x: 0 },
 ]
 
-function PhotoStack() {
+function PhotoStack({ photos, label }: { photos: StackItem[]; label: T }) {
   const { t } = useLang()
   const { still } = useMotionPref()
   const ref = useRef<HTMLDivElement>(null)
@@ -23,8 +32,8 @@ function PhotoStack() {
   // One description for the whole stack; the individual photos are decorative.
   // With motion off the stack is shown already fanned out (remounted so no scroll-driven value lingers).
   return (
-    <div className="stack" ref={ref} role="img" aria-label={t(ui.photoStack)}>
-      {stack.map((p, i) => (
+    <div className="stack" ref={ref} role="img" aria-label={t(label)}>
+      {photos.map((p, i) => (
         <StackPhoto key={`${p.src}-${still}`} {...p} i={i} spread={still ? fannedOut : spread} />
       ))}
     </div>
@@ -35,12 +44,14 @@ function StackPhoto({
   src,
   rotate,
   x,
+  position,
   i,
   spread,
 }: {
   src: string
   rotate: number
   x: number
+  position?: string
   i: number
   spread: MotionValue<number>
 }) {
@@ -54,7 +65,7 @@ function StackPhoto({
       alt=""
       loading="lazy"
       decoding="async"
-      style={{ rotate: r, x: tx, y: ty, zIndex: i }}
+      style={{ rotate: r, x: tx, y: ty, zIndex: i, objectPosition: position }}
       whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
     />
@@ -122,6 +133,27 @@ export function Hackathons() {
       <m.div className="feature" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
         <div className="feature__text">
           <m.p className="eyebrow mono" variants={reveal}>
+            <span className="dot" aria-hidden /> Hack jak Brno 2026 · MR.buddy
+          </m.p>
+          <m.h3 variants={reveal}>{t(hackJakBrno.title)}</m.h3>
+          {hackJakBrno.body.map((b, i) => (
+            <m.p key={i} className="muted" variants={reveal}>
+              {t(b)}
+            </m.p>
+          ))}
+          <m.p className="team mono" variants={reveal}>
+            {t(ui.team)}: {hackJakBrno.team}
+          </m.p>
+          <m.a href="#mira" className="btn feature__link" variants={reveal}>
+            {t(ui.moreAboutMira)} <span aria-hidden>→</span>
+          </m.a>
+        </div>
+        <PhotoStack photos={hjbStack} label={ui.photoStackHjb} />
+      </m.div>
+
+      <m.div className="feature" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
+        <div className="feature__text">
+          <m.p className="eyebrow mono" variants={reveal}>
             <span className="dot" aria-hidden /> Rakathon 2026 · PillGaze
           </m.p>
           <m.h3 variants={reveal}>{t(rakathon.title)}</m.h3>
@@ -137,7 +169,7 @@ export function Hackathons() {
             {t(ui.moreAbout)} <span aria-hidden>→</span>
           </m.a>
         </div>
-        <PhotoStack />
+        <PhotoStack photos={rakathonStack} label={ui.photoStack} />
       </m.div>
 
       <m.div className="feature feature--reverse" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
@@ -181,7 +213,7 @@ export function Hackathons() {
 
           <m.ul className="awards" role="list" variants={stagger(0.1)}>
             {awards.map((a) => (
-              <m.li key={a.name} variants={reveal}>
+              <m.li key={`${a.name}-${a.year}`} variants={reveal}>
                 <span className="awards__name">{a.name}</span>
                 <span className="awards__result">{a.result ? t(a.result) : ''}</span>
                 <span className="mono muted">{a.year ?? ''}</span>

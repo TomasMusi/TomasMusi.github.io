@@ -102,6 +102,90 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'mira',
+    name: 'MIRA',
+    kicker: { cs: 'Hack jak Brno 2026 · zdravotnictví', en: 'Hack jak Brno 2026 · healthcare' },
+    period: { cs: '27.–29. 11. 2026', en: '27–29 Nov 2026' },
+    summary: {
+      cs: 'MIRA zkontroluje každou sérii MR vyšetření prostaty před odesláním do PACS a případné chyby ohlásí radiologickému asistentovi, dokud pacient leží v přístroji.',
+      en: 'MIRA checks every prostate MRI series before it is sent to PACS and reports any problems to the radiographer while the patient is still in the scanner.',
+    },
+    body: [
+      {
+        cs: 'Problém: špatné parametry nebo poškozený obraz se dnes často zjistí až při popisu radiologem. Pacient je už doma a vyšetření se musí opakovat — další termín, další čas na přístroji a pozdější diagnóza.',
+        en: 'The problem: wrong parameters or a corrupted image are often discovered only when the radiologist reads the scan. The patient is already home and the exam has to be repeated — another appointment, more scanner time and a later diagnosis.',
+      },
+      {
+        cs: 'Řešení: síťový DICOM uzel mezi MR přístrojem a PACS. Chybu najde pár sekund po dokončení sekvence, takže ji jde hned zopakovat. Nepoužívá neuronovou síť ani LLM a data neopouštějí nemocnici — u každé chyby ukazuje naměřenou hodnotu a limit.',
+        en: 'The solution: a DICOM network node between the MRI scanner and PACS. It finds the problem seconds after a sequence finishes, so it can be repeated right away. It uses no neural network or LLM and the data never leaves the hospital — every finding shows the measured value and its limit.',
+      },
+      {
+        cs: 'Vše vzniklo od nuly během víkendového hackathonu. Na 25 skutečných vyšetřeních MOÚ je verdikt vyšetření správně ve 100 % a verdikt série v 91 %, pohyb zachytí v 84 % při 9 % falešných poplachů.',
+        en: 'Everything was built from scratch over the hackathon weekend. On 25 real exams from Masaryk Memorial Cancer Institute, the exam verdict is correct in 100% of cases and the series verdict in 91%; motion is caught in 84% with 9% false alarms.',
+      },
+    ],
+    steps: [
+      {
+        title: { cs: 'Příjem', en: 'Receive' },
+        text: {
+          cs: 'MR přístroj posílá snímky přes DICOM (C-STORE). MIRA je drží jen v paměti, na disk je neukládá.',
+          en: 'The scanner sends images over DICOM (C-STORE). MIRA keeps them in memory only and never writes them to disk.',
+        },
+      },
+      {
+        title: { cs: 'Kontrola parametrů', en: 'Parameter check' },
+        text: {
+          cs: 'DICOM tagy porovná s protokolem MOÚ (PI-RADS / PI-QUAL): tloušťka řezu, rozlišení, FOV, TE/TR, b-hodnoty a další.',
+          en: 'DICOM tags are checked against the institute’s protocol (PI-RADS / PI-QUAL): slice thickness, resolution, FOV, TE/TR, b-values and more.',
+        },
+      },
+      {
+        title: { cs: 'Analýza obrazu', en: 'Image analysis' },
+        text: {
+          cs: 'V oblasti prostaty hledá 7 typů artefaktů: pohyb, šum, spike, zipper, kov, aliasing a nenávaznost slabů.',
+          en: 'It looks for 7 artefact types in the prostate region: motion, noise, spike, zipper, metal, aliasing and slab discontinuity.',
+        },
+      },
+      {
+        title: { cs: 'Verdikt', en: 'Verdict' },
+        text: {
+          cs: 'Asistent u konzole hned vidí barevný stav, snímek s vyznačenou chybou a radu, co s tím.',
+          en: 'At the console, the radiographer immediately sees a colour status, the image with the problem marked and advice on what to do.',
+        },
+      },
+      {
+        title: { cs: 'Odeslání do PACS', en: 'Send to PACS' },
+        text: {
+          cs: 'Bezchybné série jdou do PACS automaticky, vadné se zadrží a dají se ručně schválit. Nakonec vznikne PI-QUAL v2 a PDF report.',
+          en: 'Clean series go to PACS automatically; faulty ones are held and can be approved manually. A PI-QUAL v2 score and a PDF report complete the exam.',
+        },
+      },
+    ],
+    highlights: [
+      {
+        cs: 'Živý test s nemocničním serverem: vyšetření prošlo kontrolou a zapsalo se do PACS i IRIS',
+        en: 'Live test with a hospital server: the exam passed the checks and was written to both PACS and IRIS',
+      },
+      {
+        cs: 'Výsledky bez jména a ID pacienta jako standardní FHIR R4 Observation v InterSystems IRIS for Health',
+        en: 'Results stored without patient name or ID as standard FHIR R4 Observations in InterSystems IRIS for Health',
+      },
+      {
+        cs: '153 testovacích vyšetření se simulovanými chybami vyhodnoceno se 100% úspěšností',
+        en: '153 test exams with simulated faults evaluated with 100% accuracy',
+      },
+    ],
+    tech: ['Python', 'FastAPI', 'pydicom', 'NumPy', 'SciPy', 'React', 'Electron', 'SQLite', 'FHIR R4'],
+    accent: 'red',
+    image: {
+      src: 'mira',
+      alt: {
+        cs: 'MIRA — kamarád laboranta u magnetické rezonance: hlídá protokol a kvalitu snímku, ukáže chybu, spočítá PI-QUAL a pošle do PACS',
+        en: "MIRA — the MRI radiographer's companion: checks the protocol and image quality, shows the problem, calculates PI-QUAL and sends to PACS",
+      },
+    },
+  },
+  {
     id: 'pillsken',
     name: 'Pill sken',
     kicker: { cs: 'Rakathon 2026 · AI ve zdravotnictví', en: 'Rakathon 2026 · AI in healthcare' },
@@ -257,6 +341,11 @@ export type Award = { name: string; result?: T; year?: string; note?: T }
 
 export const awards: Award[] = [
   {
+    name: 'Hack jak Brno',
+    year: '2026',
+    note: { cs: 'Výzva MR.buddy', en: 'MR.buddy challenge' },
+  },
+  {
     name: 'AT&T Hackathon Junior',
     year: '2026',
   },
@@ -269,6 +358,17 @@ export const awards: Award[] = [
   { name: 'Samsung Solve for Tomorrow', year: '2026' },
   { name: 'AT&T Hackathon Junior', year: '2025' },
 ]
+
+export const hackJakBrno = {
+  title: { cs: 'Hack jak Brno 2026', en: 'Hack jak Brno 2026' } as T,
+  body: [
+    {
+      cs: 'Zdravotnický hackathon ve Fakultní nemocnici u sv. Anny, 27.–29. listopadu. Jako tým 404 Founders jsme řešili výzvu MR.buddy a za víkend postavili funkční systém MIRA, který hlídá kvalitu MR vyšetření prostaty.',
+      en: "A healthcare hackathon at St. Anne's University Hospital in Brno, 27–29 November. As team 404 Founders we took on the MR.buddy challenge and built MIRA, a working system that checks the quality of prostate MRI exams, in one weekend.",
+    },
+  ] as T[],
+  team: 'Davyd Steslavskyi',
+}
 
 export const rakathon = {
   title: { cs: 'Rakathon 2026 — až do finále', en: 'Rakathon 2026 — all the way to the final' },
@@ -330,9 +430,13 @@ export const education = {
 
 export type Photo = { src: string; alt: T; tall?: boolean; wide?: boolean }
 
-// Order matters: 3 tall (2 rows) + 3 wide (2 cols) + 12 regular photos = 24 cells, so the dense grid
-// packs into exactly 8 full rows on desktop (3 columns) and 12 rows on mobile (2 columns).
+// Order matters: 3 tall (2 rows) + 5 wide (2 cols) + 14 regular photos = 30 cells, so the dense grid
+// packs into exactly 10 full rows on desktop (3 columns) and 15 rows on mobile (2 columns).
 export const gallery: Photo[] = [
+  { src: 'hjb-hall', alt: { cs: 'Hack jak Brno 2026 — zahájení hackathonu', en: 'Hack jak Brno 2026 — kicking off the hackathon' }, wide: true },
+  { src: 'hjb-opening', alt: { cs: 'Hack jak Brno 2026 — úvodní videopozdrav', en: 'Hack jak Brno 2026 — opening video message' } },
+  { src: 'hjb-talk', alt: { cs: 'Hack jak Brno 2026 — přednáška v sále', en: 'Hack jak Brno 2026 — a talk in the hall' } },
+  { src: 'hjb-mentor', alt: { cs: 'Hack jak Brno 2026 — konzultace během hackathonu', en: 'Hack jak Brno 2026 — a consultation during the hackathon' }, wide: true },
   { src: 'att-team', alt: { cs: 'AT&T Hackathon Junior 2025 — sledujeme prezentace', en: 'AT&T Hackathon Junior 2025 — watching the pitches' } },
   { src: 'pitch-2', alt: { cs: 'Prezentace řešení před porotou', en: 'Pitching our solution to the jury' } },
   { src: 'teamwork', alt: { cs: 'Práce v týmu během hackathonu', en: 'Teamwork during the hackathon' }, tall: true },
@@ -382,6 +486,8 @@ export const ui = {
   team: { cs: 'Tým', en: 'Team' },
   education: { cs: 'Vzdělání', en: 'Education' },
   moreAbout: { cs: 'Víc o projektu Pill sken', en: 'More about Pill sken' },
+  moreAboutMira: { cs: 'Víc o projektu MIRA', en: 'More about MIRA' },
+  photoStackHjb: { cs: 'Fotky z Hack jak Brno 2026: zahájení, přednáška a konzultace', en: 'Photos from Hack jak Brno 2026: the opening, a talk and a consultation' },
   howItWorks: { cs: 'Jak to funguje', en: 'How it works' },
   videoCaption: { cs: 'AT&T Hackathon Junior 2025 — odpočet do konce', en: 'AT&T Hackathon Junior 2025 — the final countdown' },
   videoCaption2026: { cs: 'AT&T Hackathon Junior 2026 — odpočet do konce', en: 'AT&T Hackathon Junior 2026 — the final countdown' },
@@ -405,7 +511,7 @@ export const ui = {
   pauseMotion: { cs: 'Pozastavit animace', en: 'Pause animations' },
   newTab: { cs: 'otevře se v nové kartě', en: 'opens in a new tab' },
   at: { cs: 've firmě', en: 'at' },
-  galleryAside: { cs: 'Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026', en: 'Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026' },
+  galleryAside: { cs: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026', en: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026' },
   galleryDialog: { cs: 'Fotka z galerie', en: 'Gallery photo' },
   photoStack: { cs: 'Fotky z Rakathonu 2026: pitch, práce v týmu a finalisté na pódiu', en: 'Photos from Rakathon 2026: pitching, teamwork and the finalists on stage' },
   videoLabel: { cs: 'Video z AT&T Hackathonu Junior 2025 — odpočet do konce, bez řeči', en: 'Video from AT&T Hackathon Junior 2025 — the final countdown, no speech' },
