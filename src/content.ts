@@ -100,11 +100,16 @@ export type Project = {
   tech: string[]
   accent: 'orange' | 'mint' | 'red'
   image?: { src: string; alt: T }
+  // External pages about the project: who it was built for, the project's own site…
+  links?: { href: string; label: T; lang?: Lang }[]
 }
 
 export const projects: Project[] = [
   {
     id: 'mira',
+    links: [
+      { href: 'https://www.mou.cz/', label: { cs: 'Masarykův onkologický ústav', en: 'Masaryk Memorial Cancer Institute' }, lang: 'cs' },
+    ],
     name: 'MIRA',
     kicker: { cs: 'Hack jak Brno 2026 · zdravotnictví', en: 'Hack jak Brno 2026 · healthcare' },
     period: { cs: '27.–29. 11. 2026', en: '27–29 Nov 2026' },
@@ -189,6 +194,9 @@ export const projects: Project[] = [
   },
   {
     id: 'pillsken',
+    links: [
+      { href: 'https://www.mou.cz/', label: { cs: 'Masarykův onkologický ústav', en: 'Masaryk Memorial Cancer Institute' }, lang: 'cs' },
+    ],
     name: 'Pill sken',
     kicker: { cs: 'Rakathon 2026 · AI ve zdravotnictví', en: 'Rakathon 2026 · AI in healthcare' },
     period: { cs: '2026', en: '2026' },
@@ -273,6 +281,10 @@ export const projects: Project[] = [
   },
   {
     id: 'yspace',
+    links: [
+      { href: 'https://www.yspace.cz/', label: { cs: 'Web YSpace', en: 'YSpace website' }, lang: 'en' },
+      { href: 'https://www.vut.cz/en/yspace', label: { cs: 'YSpace na webu VUT', en: 'YSpace at BUT' }, lang: 'en' },
+    ],
     name: 'YSpace · CIMER',
     kicker: { cs: 'Studentský satelit · FEKT VUT', en: 'Student satellite · FEKT VUT' },
     period: { cs: '2025 – 2026 · 5 měsíců', en: '2025 – 2026 · 5 months' },

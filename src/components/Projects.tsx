@@ -4,7 +4,7 @@ import { projects, ui, type Project } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
-import { Chip, SectionHead } from './Section'
+import { Chip, RefLinks, SectionHead } from './Section'
 
 const GRID = 10 // graph spans -GRID..GRID on both axes
 
@@ -130,6 +130,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
           <li className="mono muted project__period">{t(project.period)}</li>
         </m.ul>
+        {project.links && <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />}
       </div>
       {/* Remounted when motion is turned off so no scroll offset lingers. */}
       <m.div key={String(still)} className="project__visual" style={still ? undefined : { y }}>
@@ -224,6 +225,7 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
             ))}
             <li className="mono muted project__period">{t(project.period)}</li>
           </m.ul>
+          {project.links && <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />}
         </div>
       </div>
     </m.article>

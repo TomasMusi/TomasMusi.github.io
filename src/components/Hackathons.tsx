@@ -5,7 +5,7 @@ import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
 import { avif, galleryPhoto, shapeOf, thumbSrcSet, type Shape } from '../lib/thumbs'
-import { SectionHead } from './Section'
+import { RefLinks, SectionHead } from './Section'
 
 // `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
 type StackItem = { src: string; rotate: number; x: number; position?: string }
@@ -143,19 +143,8 @@ function Video({ src, poster, width, height, label, caption }: VideoProps) {
 
 function FeatureLinks({ links }: { links: FeatureLink[] }) {
   const { t } = useLang()
-  return (
-    <m.ul className="feature__refs mono" role="list" variants={reveal}>
-      {links.map((link) => (
-        <li key={link.href}>
-          {/* The linked pages are in Czech. */}
-          <a href={link.href} target="_blank" rel="noreferrer" hrefLang="cs">
-            {t(ui.featureLink[link.kind])} <span aria-hidden>↗</span>
-            <span className="sr-only"> ({t(ui.newTab)})</span>
-          </a>
-        </li>
-      ))}
-    </m.ul>
-  )
+  // The linked event sites and school articles are in Czech.
+  return <RefLinks links={links.map((l) => ({ href: l.href, label: t(ui.featureLink[l.kind]), lang: 'cs' }))} />
 }
 
 export function Hackathons() {

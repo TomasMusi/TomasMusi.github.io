@@ -1,5 +1,7 @@
 import { m, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ui } from '../content'
+import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal } from '../lib/motion'
 
 export function SectionHead({ index, title, aside }: { index: string; title: string; aside?: ReactNode }) {
@@ -50,4 +52,21 @@ export function Counter({ to, duration = 1200 }: { to: number; duration?: number
 // Always rendered inside a `<ul className="chips" role="list">`.
 export function Chip({ children }: { children: ReactNode }) {
   return <li className="chip">{children}</li>
+}
+
+// A row of external links (event sites, articles, partner pages). They open in a new tab.
+export function RefLinks({ links }: { links: { href: string; label: string; lang?: string }[] }) {
+  const { t } = useLang()
+  return (
+    <m.ul className="refs mono" role="list" variants={reveal}>
+      {links.map((link) => (
+        <li key={link.href}>
+          <a href={link.href} target="_blank" rel="noreferrer" hrefLang={link.lang}>
+            {link.label} <span aria-hidden>↗</span>
+            <span className="sr-only"> ({t(ui.newTab)})</span>
+          </a>
+        </li>
+      ))}
+    </m.ul>
+  )
 }
