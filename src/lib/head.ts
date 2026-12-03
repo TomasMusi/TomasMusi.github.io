@@ -75,5 +75,6 @@ ${urls}
 
 export function robotsTxt(siteUrl: string): string {
   const site = siteUrl.replace(/\/$/, '')
-  return `User-agent: *\nAllow: /\n${site ? `\nSitemap: ${site}/sitemap.xml\n` : ''}`
+  // The CV contains contact details; keep crawlers away from it (the host can't send X-Robots-Tag).
+  return `User-agent: *\nAllow: /\nDisallow: /Tomas_Musil_CV.pdf\n${site ? `\nSitemap: ${site}/sitemap.xml\n` : ''}`
 }

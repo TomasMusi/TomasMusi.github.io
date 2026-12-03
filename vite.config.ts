@@ -25,16 +25,11 @@ function inlineCss(): Plugin {
 }
 
 // Preload the fonts the hero paints with. Their file names are hashed, so they can only be found here.
-// latin-ext is included for Bricolage because the name in the h1 ("Tomáš") needs it.
-const preloadedFonts = [
-  /bricolage-grotesque-latin-wght-normal/,
-  /bricolage-grotesque-latin-ext-wght-normal/,
-  /geist-latin-wght-normal/,
-  /geist-mono-latin-wght-normal/,
-]
-// Only the Czech page has latin-ext characters (ě, š, č, ř…) in its body and mono text above the fold.
+// The Czech subset of Bricolage is included everywhere because the name in the h1 ("Tomáš") needs it.
+const preloadedFonts = [/bricolage-grotesque-latin-/, /bricolage-grotesque-czech-/, /geist-latin-/, /geist-mono-latin-/]
+// Only the Czech page has Czech letters (ě, š, č, ř…) in its body and mono text above the fold.
 // scripts/prerender.mjs drops `data-lang` links from the other language's page.
-const preloadedFontsCs = [/geist-latin-ext-wght-normal/, /geist-mono-latin-ext-wght-normal/]
+const preloadedFontsCs = [/geist-czech-/, /geist-mono-czech-/]
 
 function preloadAssets(): Plugin {
   return {
@@ -72,5 +67,8 @@ function devHead(siteUrl: string): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Never inline fonts as data: URIs (the smallest Czech subset is under Vite's 4 KB limit): it would bloat
+  // the inlined CSS on every page and break `font-src 'self'`.
+  build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) },
   plugins: [react(), inlineCss(), preloadAssets(), devHead(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '')],
 }))

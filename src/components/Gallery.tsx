@@ -121,7 +121,6 @@ export function Gallery() {
   const [expanded, setExpanded] = useState(false)
   const listRef = useRef<HTMLUListElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
-  const photos = expanded ? gallery : gallery.slice(0, PREVIEW_COUNT)
 
   const toggle = () => {
     if (expanded) {
@@ -141,9 +140,12 @@ export function Gallery() {
     <section id="gallery" className="section container" ref={sectionRef}>
       <SectionHead index="04" title={t(ui.sections.gallery)} aside={<span className="mono muted">{t(ui.galleryAside)}</span>} />
       <ul className="gallery" role="list" id="gallery-list" ref={listRef}>
-        {photos.map((p, i) => (
+        {/* Every photo is in the HTML (so crawlers see all of them); the ones past the preview are
+            `hidden` until expanded, which also keeps their lazy images from loading. */}
+        {gallery.map((p, i) => (
           <m.li
             key={p.src}
+            hidden={!expanded && i >= PREVIEW_COUNT}
             className={!expanded ? undefined : p.tall ? 'is-tall' : p.wide ? 'is-wide' : undefined}
             initial={{ opacity: 0, y: motionTokens.distance.lg, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
