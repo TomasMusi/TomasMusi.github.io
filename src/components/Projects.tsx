@@ -159,16 +159,23 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
       variants={stagger()}
     >
       <m.div key={String(still)} className="project__shot" style={still ? undefined : { scale }}>
-        <img
-          src={`/media/${image.src}.webp`}
-          srcSet={`/media/${image.src}-sm.webp 800w, /media/${image.src}.webp 1600w`}
-          sizes="(max-width: 1200px) 100vw, 1100px"
-          alt={t(image.alt)}
-          width={1600}
-          height={900}
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={`/media/${image.src}-sm.avif 800w, /media/${image.src}.avif 1600w`}
+            sizes="(max-width: 1200px) 100vw, 1100px"
+          />
+          <img
+            src={`/media/${image.src}.webp`}
+            srcSet={`/media/${image.src}-sm.webp 800w, /media/${image.src}.webp 1600w`}
+            sizes="(max-width: 1200px) 100vw, 1100px"
+            alt={t(image.alt)}
+            width={1600}
+            height={900}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </m.div>
       <div className="project__cols">
         <div className="project__text">

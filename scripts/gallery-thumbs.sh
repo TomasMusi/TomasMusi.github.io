@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Generates the smaller "-xs" gallery thumbnails from the existing "-sm" ones (requires libvips).
+# Run scripts/avif.sh afterwards to create the .avif versions.
 # Widths must match XS_WIDTH in src/components/Gallery.tsx. Re-run after adding a photo to `gallery`.
 set -euo pipefail
 cd "$(dirname "$0")/.."

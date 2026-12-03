@@ -134,6 +134,11 @@ body::before {
   z-index: -1;
 }
 
+/* <picture> only chooses the format (AVIF, WebP fallback); layout-wise the <img> stays a direct child. */
+picture {
+  display: contents;
+}
+
 img,
 video {
   display: block;

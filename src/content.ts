@@ -3,7 +3,7 @@ export type T = Record<Lang, string>
 
 export const profile = {
   name: 'Tomáš Musil',
-  role: { cs: 'Software & Backend Developer', en: 'Software & Backend Developer' } as T,
+  role: { cs: 'Full-Stack & Backend Developer', en: 'Full-Stack & Backend Developer' } as T,
   tagline: {
     cs: 'Zajímám se o desktopové aplikace, embedded systémy a ML/AI.',
     en: 'Interested in desktop apps, embedded systems & ML/AI.',

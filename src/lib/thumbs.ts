@@ -14,3 +14,7 @@ export const smSize = (p: Photo) => p.sm ?? SM_SIZE[shapeOf(p)]
 export const thumbSrcSet = (p: Photo) => `/media/${p.src}-xs.webp ${XS_WIDTH[shapeOf(p)]}w, /media/${p.src}-sm.webp ${smSize(p)[0]}w`
 
 export const galleryPhoto = (src: string) => gallery.find((p) => p.src === src)
+
+// Every photo also exists as .avif (scripts/avif.sh). Used for the <source type="image/avif"> of a
+// <picture>, whose <img> keeps the .webp as the fallback for browsers without AVIF support.
+export const avif = (srcOrSrcSet: string) => srcOrSrcSet.replaceAll('.webp', '.avif')

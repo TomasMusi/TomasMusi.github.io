@@ -38,13 +38,14 @@ export function headTags(lang: Lang, siteUrl = ''): string {
       `<meta name="twitter:image" content="${site}/media/og.jpg" />`,
     )
   }
-  tags.push(`<script type="application/ld+json">${JSON.stringify(personLd(lang, site)).replace(/</g, '\\u003c')}</script>`)
+  tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData(lang, site)).replace(/</g, '\\u003c')}</script>`)
   return tags.join('\n    ')
 }
 
-function personLd(lang: Lang, site: string) {
-  return {
-    '@context': 'https://schema.org',
+// Person on its own, or — once the production origin is known — a graph that also describes the site
+// and marks the page as that person's profile (WebSite → ProfilePage → Person).
+function structuredData(lang: Lang, site: string) {
+  const person = {
     '@type': 'Person',
     name: profile.name,
     jobTitle: profile.role[lang],
@@ -55,17 +56,36 @@ function personLd(lang: Lang, site: string) {
     alumniOf: { '@type': 'EducationalOrganization', name: 'EDUCAnet Brno' },
     knowsAbout: skills.flatMap((g) => g.items),
     sameAs: [profile.github, profile.linkedin],
-    ...(site && { url: site + langPath[lang], image: `${site}/media/portrait.webp` }),
+  }
+  if (!site) return { '@context': 'https://schema.org', ...person }
+
+  const url = site + langPath[lang]
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: profile.name, inLanguage: ['cs', 'en'] },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${url}#profilepage`,
+        url,
+        name: meta.title[lang],
+        inLanguage: lang,
+        isPartOf: { '@id': `${site}/#website` },
+        mainEntity: { '@id': `${site}/#person` },
+      },
+      { ...person, '@id': `${site}/#person`, url: `${site}/`, image: `${site}/media/portrait.webp` },
+    ],
   }
 }
 
-export function sitemapXml(siteUrl: string): string {
+// `lastmod`: date of the last content change (YYYY-MM-DD), omitted when unknown.
+export function sitemapXml(siteUrl: string, lastmod = ''): string {
   const site = siteUrl.replace(/\/$/, '')
   const alternates = (['cs', 'en'] as const)
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${site}${langPath[l]}" />`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${langPath.cs}" />`)
     .join('\n')
-  const urls = (['cs', 'en'] as const).map((l) => `  <url>\n    <loc>${site}${langPath[l]}</loc>\n${alternates}\n  </url>`).join('\n')
+  const urls = (['cs', 'en'] as const).map((l) => `  <url>\n    <loc>${site}${langPath[l]}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alternates}\n  </url>`).join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}

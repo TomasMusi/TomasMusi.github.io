@@ -1,5 +1,6 @@
 // Renders the app to static HTML for both languages (`/` and `/en/`), so crawlers and link previews
 // see real content without running JS. Runs after `vite build` + the SSR build into dist-ssr/.
+import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 const ssr = await import('../dist-ssr/entry-server.js')
@@ -22,7 +23,14 @@ for (const [lang, file] of Object.entries(pages)) {
 
 await writeFile('dist/robots.txt', ssr.robotsTxt(site))
 if (site) {
-  await writeFile('dist/sitemap.xml', ssr.sitemapXml(site))
+  // lastmod = date of the last commit (what a deploy publishes); left out when git isn't available.
+  let lastmod = ''
+  try {
+    lastmod = execFileSync('git', ['log', '-1', '--format=%cs'], { encoding: 'utf8' }).trim()
+  } catch {
+    // not a git checkout
+  }
+  await writeFile('dist/sitemap.xml', ssr.sitemapXml(site, /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : ''))
 } else {
   console.warn(
     '\n⚠ VITE_SITE_URL is not set (see .env) — canonical, hreflang, og:image and sitemap.xml were skipped.\n',

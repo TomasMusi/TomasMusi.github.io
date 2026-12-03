@@ -4,7 +4,7 @@ import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type T } fr
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
-import { galleryPhoto, shapeOf, thumbSrcSet, type Shape } from '../lib/thumbs'
+import { avif, galleryPhoto, shapeOf, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { SectionHead } from './Section'
 
 // `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
@@ -69,18 +69,21 @@ function StackPhoto({
   const ty = useTransform(spread, [0, 1], [40, i * 18])
   const photo = galleryPhoto(src)
   return (
-    <m.img
-      className="stack__photo"
-      src={`/media/${src}-sm.webp`}
-      srcSet={photo && thumbSrcSet(photo)}
-      sizes={photo && stackSizes[shapeOf(photo)]}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      style={{ rotate: r, x: tx, y: ty, zIndex: i, objectPosition: position }}
-      whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-    />
+    <picture>
+      {photo && <source type="image/avif" srcSet={avif(thumbSrcSet(photo))} sizes={stackSizes[shapeOf(photo)]} />}
+      <m.img
+        className="stack__photo"
+        src={`/media/${src}-sm.webp`}
+        srcSet={photo && thumbSrcSet(photo)}
+        sizes={photo && stackSizes[shapeOf(photo)]}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style={{ rotate: r, x: tx, y: ty, zIndex: i, objectPosition: position }}
+        whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      />
+    </picture>
   )
 }
 
