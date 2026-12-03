@@ -361,6 +361,9 @@ export const awards: Award[] = [
   { name: 'AT&T Hackathon Junior', year: '2025' },
 ]
 
+// External links shown under a competition: the event's own site and the school's write-up about our team.
+export type FeatureLink = { href: string; kind: 'event' | 'article' }
+
 export const hackJakBrno = {
   title: { cs: 'Hack jak Brno 2026', en: 'Hack jak Brno 2026' } as T,
   body: [
@@ -370,6 +373,10 @@ export const hackJakBrno = {
     },
   ] as T[],
   team: 'Davyd Steslavskyi',
+  links: [
+    { href: 'https://www.hackjakbrno.cz/', kind: 'event' },
+    { href: 'https://brno.educanet.cz/hack-jak-brno-2026/', kind: 'article' },
+  ] as FeatureLink[],
 }
 
 export const rakathon = {
@@ -385,6 +392,10 @@ export const rakathon = {
     },
   ] as T[],
   team: 'Davyd Steslavskyi · Jiří Pölzer · Tobiáš Trkan',
+  links: [
+    { href: 'https://www.rakathon.cz/', kind: 'event' },
+    { href: 'https://brno.educanet.cz/rakathon-2026/', kind: 'article' },
+  ] as FeatureLink[],
 }
 
 export const attHack2026 = {
@@ -395,6 +406,7 @@ export const attHack2026 = {
     en: 'A year after our first AT&T Hackathon Junior we came back — and this time we left as winners of the Best Representation & Idea category. The jury liked both the idea and the way we presented it.',
   } as T,
   team: 'Tomáš Adam · Davyd Steslavskyi · Jiří Pölzer · Michael Krahula',
+  links: [{ href: 'https://brno.educanet.cz/tym-penguins-z-educanetu-brno-bodoval-na-att-hackathon-junior/', kind: 'article' }] as FeatureLink[],
 }
 
 export const juniorHack = {
@@ -516,6 +528,12 @@ export const ui = {
   newTab: { cs: 'otevře se v nové kartě', en: 'opens in a new tab' },
   at: { cs: 've firmě', en: 'at' },
   galleryAside: { cs: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026', en: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026' },
+  featureLink: {
+    event: { cs: 'Web akce', en: 'Event website' },
+    article: { cs: 'Článek na webu školy', en: 'School article (in Czech)' },
+  },
+  projectsShowAll: { cs: 'Zobrazit další projekty', en: 'Show more projects' },
+  projectsShowLess: { cs: 'Zobrazit méně', en: 'Show less' },
   galleryShowAll: { cs: 'Zobrazit všechny fotky', en: 'Show all photos' },
   galleryShowLess: { cs: 'Zobrazit méně', en: 'Show less' },
   galleryDialog: { cs: 'Fotka z galerie', en: 'Gallery photo' },

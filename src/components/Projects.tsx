@@ -230,12 +230,26 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
   )
 }
 
+// On phones only the first projects show until "Show more" is tapped (CSS hides the rest below 640px, so
+// every project stays in the HTML and larger screens always show all of them). Keep in sync with the
+// `nth-child(n + 3)` rule in index.css.
+const MOBILE_PREVIEW = 2
+
 export function Projects() {
   const { t } = useLang()
+  const [expanded, setExpanded] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const toggle = () => {
+    // Collapsing removes most of the section, so bring its top back into view.
+    if (expanded) sectionRef.current?.scrollIntoView({ block: 'start' })
+    setExpanded(!expanded)
+  }
+
   return (
-    <section id="projects" className="section container">
+    <section id="projects" className="section container" ref={sectionRef}>
       <SectionHead index="02" title={t(ui.sections.projects)} />
-      <div className="projects">
+      <div className={`projects${expanded ? ' is-expanded' : ''}`} id="project-list">
         {projects.map((p, i) =>
           p.image ? (
             <FeatureProjectCard key={p.id} project={p} index={i} />
@@ -244,6 +258,14 @@ export function Projects() {
           ),
         )}
       </div>
+      {projects.length > MOBILE_PREVIEW && (
+        <div className="projects__more">
+          <button type="button" className="btn" onClick={toggle} aria-expanded={expanded} aria-controls="project-list">
+            {expanded ? t(ui.projectsShowLess) : `${t(ui.projectsShowAll)} (${projects.length - MOBILE_PREVIEW})`}
+            <span aria-hidden>{expanded ? '↑' : '↓'}</span>
+          </button>
+        </div>
+      )}
     </section>
   )
 }

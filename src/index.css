@@ -1190,6 +1190,28 @@ main:focus {
   margin-bottom: 18px;
 }
 
+.feature__refs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 16px 0 0;
+  padding: 0;
+  font-size: 0.82rem;
+}
+
+.feature__refs a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.feature__refs a:hover,
+.feature__refs a:focus-visible {
+  color: var(--accent);
+}
+
 .feature__link {
   margin-top: 22px;
 }
@@ -1360,6 +1382,11 @@ main:focus {
 .gallery button:hover .gallery__caption,
 .gallery button:focus-visible .gallery__caption {
   transform: translateY(0);
+}
+
+/* Only used on phones — see the 640px breakpoint. */
+.projects__more {
+  display: none;
 }
 
 .gallery__more {
@@ -1760,6 +1787,14 @@ main:focus {
   .timeline__item {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+  .projects:not(.is-expanded) > .project:nth-child(n + 3) {
+    display: none;
+  }
+  .projects__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
   }
   .gallery {
     grid-template-columns: 1fr 1fr;

@@ -1,6 +1,6 @@
 import { m, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, useState } from 'react'
-import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type T } from '../content'
+import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type FeatureLink, type T } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
@@ -141,6 +141,23 @@ function Video({ src, poster, width, height, label, caption }: VideoProps) {
   )
 }
 
+function FeatureLinks({ links }: { links: FeatureLink[] }) {
+  const { t } = useLang()
+  return (
+    <m.ul className="feature__refs mono" role="list" variants={reveal}>
+      {links.map((link) => (
+        <li key={link.href}>
+          {/* The linked pages are in Czech. */}
+          <a href={link.href} target="_blank" rel="noreferrer" hrefLang="cs">
+            {t(ui.featureLink[link.kind])} <span aria-hidden>↗</span>
+            <span className="sr-only"> ({t(ui.newTab)})</span>
+          </a>
+        </li>
+      ))}
+    </m.ul>
+  )
+}
+
 export function Hackathons() {
   const { t } = useLang()
   return (
@@ -162,6 +179,7 @@ export function Hackathons() {
           <m.p className="team mono" variants={reveal}>
             {t(ui.team)}: {hackJakBrno.team}
           </m.p>
+          <FeatureLinks links={hackJakBrno.links} />
           <m.a href="#mira" className="btn feature__link" variants={reveal}>
             {t(ui.moreAboutMira)} <span aria-hidden>→</span>
           </m.a>
@@ -182,6 +200,7 @@ export function Hackathons() {
           <m.p className="team mono" variants={reveal}>
             {t(ui.team)}: {rakathon.team}
           </m.p>
+          <FeatureLinks links={rakathon.links} />
           <m.a href="#pillsken" className="btn feature__link" variants={reveal}>
             {t(ui.moreAbout)} <span aria-hidden>→</span>
           </m.a>
@@ -212,6 +231,7 @@ export function Hackathons() {
           <m.p className="team mono feature__body" variants={reveal}>
             {t(ui.team)}: {attHack2026.team}
           </m.p>
+          <FeatureLinks links={attHack2026.links} />
         </div>
       </m.div>
 
