@@ -1120,6 +1120,10 @@ main:focus {
   grid-template-columns: 1.2fr 0.8fr;
 }
 
+.feature--media-left {
+  grid-template-columns: 1fr 1.1fr;
+}
+
 .feature__body {
   margin-top: 18px;
 }
@@ -1300,6 +1304,12 @@ main:focus {
 .gallery button:hover .gallery__caption,
 .gallery button:focus-visible .gallery__caption {
   transform: translateY(0);
+}
+
+.gallery__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
 }
 
 .lightbox {
@@ -1553,7 +1563,8 @@ main:focus {
   .project,
   .feature,
   .feature--reverse,
-  .feature--video {
+  .feature--video,
+  .feature--media-left {
     grid-template-columns: 1fr;
   }
   .hero__portrait {

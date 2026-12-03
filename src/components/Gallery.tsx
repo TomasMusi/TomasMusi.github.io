@@ -1,7 +1,7 @@
 import { AnimatePresence, m } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { gallery, ui } from '../content'
+import { gallery, ui, type Photo } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, springs } from '../lib/motion'
 import { SectionHead } from './Section'
@@ -101,20 +101,58 @@ function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => vo
   )
 }
 
+// How many photos show before "Show all". Collapsed, every photo takes one cell so 6 fill a clean grid
+// (2 rows × 3 on desktop, 3 rows × 2 on mobile); the tall/wide layout only applies to the full gallery.
+const PREVIEW_COUNT = 6
+
+// Every photo has a "-sm" and a smaller "-xs" thumbnail (scripts/gallery-thumbs.sh) so phones and the
+// collapsed grid don't download 1280px images for ~200px cells. Widths in px, per tile shape.
+type Shape = 'regular' | 'tall' | 'wide'
+const SM_SIZE: Record<Shape, [number, number]> = { regular: [720, 480], tall: [480, 720], wide: [1280, 600] }
+const XS_WIDTH: Record<Shape, number> = { regular: 480, tall: 360, wide: 760 }
+
+// How wide the image renders. Cells are 220px tall (3 columns, max 360px wide) on desktop and 160px tall
+// (2 columns) up to 640px; with object-fit: cover the cell height can decide the width, hence the floors.
+const shapeOf = (p: Photo): Shape => (p.tall ? 'tall' : p.wide ? 'wide' : 'regular')
+const smSize = (p: Photo) => p.sm ?? SM_SIZE[shapeOf(p)]
+
+function sizes(shape: Shape, spansTwoColumns: boolean) {
+  if (shape === 'wide' && spansTwoColumns) return '(max-width: 640px) calc(100vw - 32px), min(732px, 62vw)'
+  if (shape === 'wide') return '(max-width: 640px) 342px, 470px'
+  if (shape === 'tall') return '(max-width: 640px) max(220px, 50vw - 20px), 360px'
+  return '(max-width: 640px) max(240px, 50vw - 20px), 360px'
+}
+
 export function Gallery() {
   const { t } = useLang()
   const [open, setOpen] = useState<number | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const listRef = useRef<HTMLUListElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const photos = expanded ? gallery : gallery.slice(0, PREVIEW_COUNT)
+
+  const toggle = () => {
+    if (expanded) {
+      setExpanded(false)
+      // Collapsing removes most of the section, so bring its top back into view instead of leaving the reader below it.
+      sectionRef.current?.scrollIntoView({ block: 'start' })
+    } else {
+      setExpanded(true)
+      // Move focus to the first newly shown photo so keyboard users continue where the new content starts.
+      requestAnimationFrame(() => listRef.current?.querySelectorAll('button')[PREVIEW_COUNT]?.focus({ preventScroll: true }))
+    }
+  }
   const close = useCallback(() => setOpen(null), [])
   const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + gallery.length) % gallery.length)), [])
 
   return (
-    <section id="gallery" className="section container">
+    <section id="gallery" className="section container" ref={sectionRef}>
       <SectionHead index="04" title={t(ui.sections.gallery)} aside={<span className="mono muted">{t(ui.galleryAside)}</span>} />
-      <ul className="gallery" role="list">
-        {gallery.map((p, i) => (
+      <ul className="gallery" role="list" id="gallery-list" ref={listRef}>
+        {photos.map((p, i) => (
           <m.li
             key={p.src}
-            className={p.tall ? 'is-tall' : p.wide ? 'is-wide' : undefined}
+            className={!expanded ? undefined : p.tall ? 'is-tall' : p.wide ? 'is-wide' : undefined}
             initial={{ opacity: 0, y: motionTokens.distance.lg, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={inView}
@@ -123,11 +161,13 @@ export function Gallery() {
             <button type="button" onClick={() => setOpen(i)} aria-haspopup="dialog">
               <img
                 src={`/media/${p.src}-sm.webp`}
+                srcSet={`/media/${p.src}-xs.webp ${XS_WIDTH[shapeOf(p)]}w, /media/${p.src}-sm.webp ${smSize(p)[0]}w`}
+                sizes={sizes(shapeOf(p), expanded)}
                 alt={t(p.alt)}
                 loading="lazy"
                 decoding="async"
-                width={p.tall ? 480 : p.wide ? 1280 : 720}
-                height={p.tall ? 720 : p.wide ? 600 : 480}
+                width={smSize(p)[0]}
+                height={smSize(p)[1]}
               />
               <span className="gallery__caption" aria-hidden>
                 {t(p.alt)}
@@ -136,6 +176,14 @@ export function Gallery() {
           </m.li>
         ))}
       </ul>
+      {gallery.length > PREVIEW_COUNT && (
+        <div className="gallery__more">
+          <button type="button" className="btn" onClick={toggle} aria-expanded={expanded} aria-controls="gallery-list">
+            {expanded ? t(ui.galleryShowLess) : `${t(ui.galleryShowAll)} (${gallery.length})`}
+            <span aria-hidden>{expanded ? '↑' : '↓'}</span>
+          </button>
+        </div>
+      )}
       <AnimatePresence>{open !== null && <Lightbox key="lightbox" index={open} onClose={close} onStep={step} />}</AnimatePresence>
     </section>
   )

@@ -428,7 +428,8 @@ export const education = {
 }
 
 
-export type Photo = { src: string; alt: T; tall?: boolean; wide?: boolean }
+// `sm`: the real [width, height] of the "-sm" file, when it isn't the shape's default (720×480, tall 480×720, wide 1280×600).
+export type Photo = { src: string; alt: T; tall?: boolean; wide?: boolean; sm?: [number, number] }
 
 // Order matters: 3 tall (2 rows) + 5 wide (2 cols) + 14 regular photos = 30 cells, so the dense grid
 // packs into exactly 10 full rows on desktop (3 columns) and 15 rows on mobile (2 columns).
@@ -437,21 +438,21 @@ export const gallery: Photo[] = [
   { src: 'hjb-opening', alt: { cs: 'Hack jak Brno 2026 — úvodní videopozdrav', en: 'Hack jak Brno 2026 — opening video message' } },
   { src: 'hjb-talk', alt: { cs: 'Hack jak Brno 2026 — přednáška v sále', en: 'Hack jak Brno 2026 — a talk in the hall' } },
   { src: 'hjb-mentor', alt: { cs: 'Hack jak Brno 2026 — konzultace během hackathonu', en: 'Hack jak Brno 2026 — a consultation during the hackathon' }, wide: true },
-  { src: 'att-team', alt: { cs: 'AT&T Hackathon Junior 2025 — sledujeme prezentace', en: 'AT&T Hackathon Junior 2025 — watching the pitches' } },
+  { src: 'att-team', alt: { cs: 'AT&T Hackathon Junior 2025 — sledujeme prezentace', en: 'AT&T Hackathon Junior 2025 — watching the pitches' }, sm: [587, 382] },
   { src: 'pitch-2', alt: { cs: 'Prezentace řešení před porotou', en: 'Pitching our solution to the jury' } },
   { src: 'teamwork', alt: { cs: 'Práce v týmu během hackathonu', en: 'Teamwork during the hackathon' }, tall: true },
   { src: 'coding', alt: { cs: 'Programování v hledišti', en: 'Coding in the lecture hall' } },
   { src: 'group-1', alt: { cs: 'Všichni účastníci Rakathonu Brno', en: 'All Rakathon Brno participants' } },
-  { src: 'finalists', alt: { cs: 'Týmy na pódiu', en: 'Teams on stage' }, tall: true },
+  { src: 'finalists', alt: { cs: 'Týmy na pódiu', en: 'Teams on stage' }, tall: true, sm: [465, 720] },
   { src: 'exxon-2nd', alt: { cs: 'ExxonMobil 2026', en: 'ExxonMobil 2026' } },
   { src: 'audience', alt: { cs: 'Publikum při vyhlášení', en: 'The audience during the announcement' } },
   { src: 'pitch-1', alt: { cs: 'Pitch s mikrofonem', en: 'Pitching with the mic' } },
   { src: 'sprint-group', alt: { cs: 'Všichni účastníci Samsung Innovation Sprintu 2026', en: 'All Samsung Innovation Sprint 2026 participants' }, wide: true },
   { src: 'organizer', alt: { cs: 'Úvodní slovo organizátora', en: 'Opening words from the organiser' } },
-  { src: 'crowd', alt: { cs: 'Účastníci a mentoři', en: 'Participants and mentors' } },
+  { src: 'crowd', alt: { cs: 'Účastníci a mentoři', en: 'Participants and mentors' }, sm: [602, 720] },
   { src: 'lecture-1', alt: { cs: 'Zahájení v aule VUT', en: 'Opening in the VUT auditorium' } },
   { src: 'hall-1', alt: { cs: 'Hosté finále', en: 'Guests at the final' } },
-  { src: 'att-hall', alt: { cs: 'AT&T Hackathon Junior 2025 — programujeme do noci', en: 'AT&T Hackathon Junior 2025 — coding into the night' }, tall: true },
+  { src: 'att-hall', alt: { cs: 'AT&T Hackathon Junior 2025 — programujeme do noci', en: 'AT&T Hackathon Junior 2025 — coding into the night' }, tall: true, sm: [540, 720] },
   { src: 'sprint-team', alt: { cs: 'Samsung Innovation Sprint 2026 — ladíme řešení v týmu', en: 'Samsung Innovation Sprint 2026 — fine-tuning our solution as a team' }, wide: true },
   { src: 'att-2026-pitch', alt: { cs: 'AT&T Hackathon Junior 2026 — prezentujeme naše řešení', en: 'AT&T Hackathon Junior 2026 — presenting our solution' } },
   { src: 'att-2026-awards', alt: { cs: 'AT&T Hackathon Junior 2026 — přebíráme cenu Best Representation & Idea', en: 'AT&T Hackathon Junior 2026 — collecting the Best Representation & Idea award' }, wide: true },
@@ -512,6 +513,8 @@ export const ui = {
   newTab: { cs: 'otevře se v nové kartě', en: 'opens in a new tab' },
   at: { cs: 've firmě', en: 'at' },
   galleryAside: { cs: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026', en: 'Hack jak Brno 2026 · Samsung Innovation Sprint 2026 · AT&T Hackathon 2026 · Rakathon 2026 · AT&T Hackathon 2025 · ExxonMobil 2026' },
+  galleryShowAll: { cs: 'Zobrazit všechny fotky', en: 'Show all photos' },
+  galleryShowLess: { cs: 'Zobrazit méně', en: 'Show less' },
   galleryDialog: { cs: 'Fotka z galerie', en: 'Gallery photo' },
   photoStack: { cs: 'Fotky z Rakathonu 2026: pitch, práce v týmu a finalisté na pódiu', en: 'Photos from Rakathon 2026: pitching, teamwork and the finalists on stage' },
   videoLabel: { cs: 'Video z AT&T Hackathonu Junior 2025 — odpočet do konce, bez řeči', en: 'Video from AT&T Hackathon Junior 2025 — the final countdown, no speech' },

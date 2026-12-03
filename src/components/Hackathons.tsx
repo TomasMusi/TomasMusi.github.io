@@ -130,7 +130,8 @@ export function Hackathons() {
     <section id="hackathons" className="section container">
       <SectionHead index="03" title={t(ui.sections.hackathons)} />
 
-      <m.div className="feature" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
+      <m.div className="feature feature--media-left" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
+        <PhotoStack photos={hjbStack} label={ui.photoStackHjb} />
         <div className="feature__text">
           <m.p className="eyebrow mono" variants={reveal}>
             <span className="dot" aria-hidden /> Hack jak Brno 2026 · MR.buddy
@@ -148,7 +149,6 @@ export function Hackathons() {
             {t(ui.moreAboutMira)} <span aria-hidden>→</span>
           </m.a>
         </div>
-        <PhotoStack photos={hjbStack} label={ui.photoStackHjb} />
       </m.div>
 
       <m.div className="feature" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
