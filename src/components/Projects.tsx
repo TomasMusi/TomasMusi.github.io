@@ -1,4 +1,4 @@
-import { m, useInView, useScroll, useTransform } from 'motion/react'
+import { m, useScroll, useTransform } from 'motion/react'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { projects, ui, type Project } from '../content'
 import { useLang } from '../lib/lang'
@@ -63,30 +63,6 @@ function LinearPlayground() {
   )
 }
 
-// Expanding radio signal rings around a satellite that orbits a planet.
-function SignalViz() {
-  const { t } = useLang()
-  const ref = useRef<HTMLDivElement>(null)
-  const visible = useInView(ref)
-  // Infinite CSS animations are paused while scrolled away.
-  return (
-    <div ref={ref} className={`signal ${visible ? '' : 'is-idle'}`} aria-hidden>
-      <div className="signal__planet" />
-      <div className="signal__orbit">
-        <div className="signal__sat">
-          <span className="signal__panel" />
-          <span className="signal__body" />
-          <span className="signal__panel" />
-        </div>
-      </div>
-      {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="signal__ring" style={{ animationDelay: `${i * 0.8}s` }} />
-      ))}
-      <span className="signal__label mono">{t(ui.signalLabel)}</span>
-    </div>
-  )
-}
-
 function Kicker({ project, index }: { project: Project; index: number }) {
   const { t } = useLang()
   return (
@@ -141,6 +117,9 @@ function DetailsToggle({ project, open, onToggle }: { project: Project; open: bo
   )
 }
 
+// The logo is at most 420px wide (see .project__logo).
+const LOGO_SIZES = '(max-width: 640px) calc(100vw - 100px), 420px'
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t } = useLang()
   const { still } = useMotionPref()
@@ -148,12 +127,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [60, -60])
   const { open, toggle } = useDetails(project, ref)
+  const logo = project.logo
 
   return (
     <m.article
       ref={ref}
       id={project.id}
-      className={`project project--${project.accent}${open ? ' is-open' : ''}`}
+      className={`project project--${project.accent}${logo ? ' project--logo' : ''}${open ? ' is-open' : ''}`}
       initial="hidden"
       whileInView="visible"
       viewport={inView}
@@ -190,8 +170,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         )}
       </div>
       {/* Remounted when motion is turned off so no scroll offset lingers. */}
-      <m.div key={String(still)} className="project__visual project__detail" style={still ? undefined : { y }}>
-        {project.id === 'linearium' ? <LinearPlayground /> : <SignalViz />}
+      {/* A logo stays visible in the collapsed phone card; the interactive illustration is a detail. */}
+      <m.div key={String(still)} className={`project__visual${logo ? '' : ' project__detail'}`} style={still ? undefined : { y }}>
+        {logo ? (
+          <picture>
+            <source type="image/avif" srcSet={`/media/${logo.src}-sm.avif ${logo.width / 2}w, /media/${logo.src}.avif ${logo.width}w`} sizes={LOGO_SIZES} />
+            <img
+              className="project__logo"
+              src={`/media/${logo.src}.webp`}
+              srcSet={`/media/${logo.src}-sm.webp ${logo.width / 2}w, /media/${logo.src}.webp ${logo.width}w`}
+              sizes={LOGO_SIZES}
+              alt={t(logo.alt)}
+              width={logo.width}
+              height={logo.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        ) : (
+          <LinearPlayground />
+        )}
       </m.div>
       <DetailsToggle project={project} open={open} onToggle={toggle} />
     </m.article>

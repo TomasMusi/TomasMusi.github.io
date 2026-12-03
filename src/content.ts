@@ -100,6 +100,9 @@ export type Project = {
   tech: string[]
   accent: 'orange' | 'mint' | 'red'
   image?: { src: string; alt: T }
+  // Logo shown first in the card (left on desktop, on top on phones) instead of an illustration.
+  // `src` has a half-size "-sm" version; width/height are those of the full-size file.
+  logo?: { src: string; alt: T; width: number; height: number }
   // Marked with a pin next to the kicker.
   pinned?: boolean
   // External pages about the project: who it was built for, the project's own site…
@@ -285,6 +288,7 @@ export const projects: Project[] = [
   },
   {
     id: 'yspace',
+    logo: { src: 'yspace-logo', alt: { cs: 'Logo YSpace', en: 'YSpace logo' }, width: 960, height: 356 },
     links: [
       { href: 'https://www.yspace.cz/', label: { cs: 'Web YSpace', en: 'YSpace website' }, lang: 'en' },
       { href: 'https://www.vut.cz/en/yspace', label: { cs: 'YSpace na webu VUT', en: 'YSpace at BUT' }, lang: 'en' },
@@ -558,7 +562,6 @@ export const ui = {
   galleryDialog: { cs: 'Fotka z galerie', en: 'Gallery photo' },
   photoStack: { cs: 'Fotky z Rakathonu 2026: pitch, práce v týmu a finalisté na pódiu', en: 'Photos from Rakathon 2026: pitching, teamwork and the finalists on stage' },
   videoLabel: { cs: 'Video z AT&T Hackathonu Junior 2025 — odpočet do konce, bez řeči', en: 'Video from AT&T Hackathon Junior 2025 — the final countdown, no speech' },
-  signalLabel: { cs: 'Satelit ↔ pozemní stanice', en: 'Satellite ↔ ground station' },
   portraitAlt: { cs: 'Tomáš Musil — portrét', en: 'Tomáš Musil — portrait' },
 }
 

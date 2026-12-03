@@ -1077,81 +1077,16 @@ main:focus {
   margin: 0 0 6px;
 }
 
-/* signal */
-
-.signal {
-  position: relative;
-  width: min(100%, 340px);
-  aspect-ratio: 1;
+/* A project's logo in place of an illustration: shown first, in the light ink colour (the source
+   artwork is black on transparent). */
+.project.project--logo .project__visual {
+  order: -1;
 }
 
-.signal__planet {
-  position: absolute;
-  inset: 34%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2a4a44, #0f1c19 70%);
-  box-shadow: inset -10px -14px 30px rgb(0 0 0 / 0.6), 0 0 60px -10px color-mix(in srgb, var(--mint) 40%, transparent);
-}
-
-.signal__orbit {
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  border: 1px dashed var(--line-strong);
-  animation: spin 16s linear infinite;
-}
-
-.signal__sat {
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  transform: translateX(-50%);
-}
-
-.signal__panel {
-  width: 14px;
-  height: 8px;
-  background: repeating-linear-gradient(90deg, var(--mint) 0 3px, #2d6b5e 3px 4px);
-  border-radius: 1px;
-}
-
-.signal__body {
-  width: 10px;
-  height: 14px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.signal__ring {
-  position: absolute;
-  inset: 34%;
-  border-radius: 50%;
-  border: 1.5px solid var(--mint);
-  opacity: 0;
-  animation: ring 3.2s ease-out infinite;
-}
-
-@keyframes ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.9);
-    opacity: 0;
-  }
-}
-
-.signal__label {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  color: var(--mint);
+.project__logo {
+  width: min(100%, 420px);
+  height: auto;
+  filter: invert(0.93);
 }
 
 /* ---------- hackathons ---------- */
