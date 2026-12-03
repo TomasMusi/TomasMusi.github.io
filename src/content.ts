@@ -382,7 +382,8 @@ export const awards: Award[] = [
 ]
 
 // External links shown under a competition: the event's own site and the school's write-up about our team.
-export type FeatureLink = { href: string; kind: 'event' | 'article' }
+// 'post' is my own LinkedIn post about the event.
+export type FeatureLink = { href: string; kind: 'event' | 'article' | 'post' }
 
 export const hackJakBrno = {
   title: { cs: 'Hack jak Brno 2026', en: 'Hack jak Brno 2026' } as T,
@@ -396,6 +397,7 @@ export const hackJakBrno = {
   links: [
     { href: 'https://www.hackjakbrno.cz/', kind: 'event' },
     { href: 'https://brno.educanet.cz/hack-jak-brno-2026/', kind: 'article' },
+    { href: 'https://www.linkedin.com/posts/tom%C3%A1%C5%A1-musil-82755537b_hackjakbrno-hackathon-healthtech-ugcPost-7533463118354739200-V1-v/', kind: 'post' },
   ] as FeatureLink[],
 }
 
@@ -415,6 +417,7 @@ export const rakathon = {
   links: [
     { href: 'https://www.rakathon.cz/', kind: 'event' },
     { href: 'https://brno.educanet.cz/rakathon-2026/', kind: 'article' },
+    { href: 'https://www.linkedin.com/posts/tom%C3%A1%C5%A1-musil-82755537b_b%C4%9Bhem-hackathonu-rakathon-2026-jsme-se-spole%C4%8Dn%C4%9B-activity-7517907059548561408-z15F', kind: 'post' },
   ] as FeatureLink[],
 }
 
@@ -426,7 +429,10 @@ export const attHack2026 = {
     en: 'A year after our first AT&T Hackathon Junior we came back — and this time we left as winners of the Best Representation & Idea category. The jury liked both the idea and the way we presented it.',
   } as T,
   team: 'Tomáš Adam · Davyd Steslavskyi · Jiří Pölzer · Michael Krahula',
-  links: [{ href: 'https://brno.educanet.cz/tym-penguins-z-educanetu-brno-bodoval-na-att-hackathon-junior/', kind: 'article' }] as FeatureLink[],
+  links: [
+    { href: 'https://brno.educanet.cz/tym-penguins-z-educanetu-brno-bodoval-na-att-hackathon-junior/', kind: 'article' },
+    { href: 'https://www.linkedin.com/posts/tom%C3%A1%C5%A1-musil-82755537b_b%C4%9Bhem-24-hodin-jsme-jako-t%C3%BDm-postavili-funk%C4%8Dn%C3%AD-activity-7528577342114492416-oQ_u', kind: 'post' },
+  ] as FeatureLink[],
 }
 
 export const juniorHack = {
@@ -551,6 +557,7 @@ export const ui = {
   featureLink: {
     event: { cs: 'Web akce', en: 'Event website' },
     article: { cs: 'Článek na webu školy', en: 'School article (in Czech)' },
+    post: { cs: 'Můj příspěvek na LinkedInu', en: 'My LinkedIn post (in Czech)' },
   },
   pinned: { cs: 'Připnutý projekt', en: 'Pinned project' },
   projectMore: { cs: 'Zobrazit více', en: 'Show more' },
