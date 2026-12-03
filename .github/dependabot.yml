@@ -9,6 +9,10 @@ updates:
       dependencies:
         patterns: ['*']
         update-types: [minor, patch]
+    ignore:
+      # The Node typings should match the Node major the build runs on (see node-version in deploy.yml).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
