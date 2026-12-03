@@ -100,6 +100,8 @@ export type Project = {
   tech: string[]
   accent: 'orange' | 'mint' | 'red'
   image?: { src: string; alt: T }
+  // Marked with a pin next to the kicker.
+  pinned?: boolean
   // External pages about the project: who it was built for, the project's own site…
   links?: { href: string; label: T; lang?: Lang }[]
 }
@@ -107,6 +109,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'mira',
+    pinned: true,
     links: [
       { href: 'https://www.mou.cz/', label: { cs: 'Masarykův onkologický ústav', en: 'Masaryk Memorial Cancer Institute' }, lang: 'cs' },
     ],
@@ -194,6 +197,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pillsken',
+    pinned: true,
     links: [
       { href: 'https://www.mou.cz/', label: { cs: 'Masarykův onkologický ústav', en: 'Masaryk Memorial Cancer Institute' }, lang: 'cs' },
     ],
@@ -384,7 +388,7 @@ export const hackJakBrno = {
       en: "A healthcare hackathon at St. Anne's University Hospital in Brno, 27–29 November. As team 404 Founders we took on the MR.buddy challenge and built MIRA, a working system that checks the quality of prostate MRI exams, in one weekend.",
     },
   ] as T[],
-  team: 'Davyd Steslavskyi',
+  team: 'Davyd Steslavskyi · Tobiáš Trkan',
   links: [
     { href: 'https://www.hackjakbrno.cz/', kind: 'event' },
     { href: 'https://brno.educanet.cz/hack-jak-brno-2026/', kind: 'article' },
@@ -544,6 +548,9 @@ export const ui = {
     event: { cs: 'Web akce', en: 'Event website' },
     article: { cs: 'Článek na webu školy', en: 'School article (in Czech)' },
   },
+  pinned: { cs: 'Připnutý projekt', en: 'Pinned project' },
+  projectMore: { cs: 'Zobrazit více', en: 'Show more' },
+  projectLess: { cs: 'Zobrazit méně', en: 'Show less' },
   projectsShowAll: { cs: 'Zobrazit další projekty', en: 'Show more projects' },
   projectsShowLess: { cs: 'Zobrazit méně', en: 'Show less' },
   galleryShowAll: { cs: 'Zobrazit všechny fotky', en: 'Show all photos' },

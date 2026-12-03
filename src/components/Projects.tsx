@@ -1,5 +1,5 @@
 import { m, useInView, useScroll, useTransform } from 'motion/react'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { projects, ui, type Project } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, reveal, stagger } from '../lib/motion'
@@ -87,27 +87,80 @@ function SignalViz() {
   )
 }
 
+function Kicker({ project, index }: { project: Project; index: number }) {
+  const { t } = useLang()
+  return (
+    <m.p className="eyebrow mono" variants={reveal}>
+      {project.pinned && (
+        <span className="pin" title={t(ui.pinned)}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 17v5" />
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+          </svg>
+          <span className="sr-only">{t(ui.pinned)}: </span>
+        </span>
+      )}
+      {String(index + 1).padStart(2, '0')} · {t(project.kicker)}
+    </m.p>
+  )
+}
+
+// On phones a card shows only its kicker, name and summary until "Show more" is tapped; everything
+// marked `project__detail` is hidden by CSS below 640px (larger screens always show the whole card).
+function useDetails(project: Project, card: RefObject<HTMLElement | null>) {
+  const [open, setOpen] = useState(false)
+
+  // A link to the card (e.g. "More about MIRA") should land on the full story, not the teaser.
+  useEffect(() => {
+    const sync = () => {
+      if (location.hash === `#${project.id}`) setOpen(true)
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [project.id])
+
+  const toggle = () => {
+    // Collapsing shortens the card a lot, so bring its top back below the fixed nav.
+    if (open && card.current) window.scrollTo({ top: card.current.getBoundingClientRect().top + window.scrollY - 88 })
+    setOpen(!open)
+  }
+  return { open, toggle }
+}
+
+function DetailsToggle({ project, open, onToggle }: { project: Project; open: boolean; onToggle: () => void }) {
+  const { t } = useLang()
+  return (
+    <div className="project__toggle">
+      <button type="button" className="btn" onClick={onToggle} aria-expanded={open}>
+        {t(open ? ui.projectLess : ui.projectMore)}
+        <span className="sr-only"> — {project.name}</span>
+        <span aria-hidden>{open ? '↑' : '↓'}</span>
+      </button>
+    </div>
+  )
+}
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t } = useLang()
   const { still } = useMotionPref()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [60, -60])
+  const { open, toggle } = useDetails(project, ref)
 
   return (
     <m.article
       ref={ref}
       id={project.id}
-      className={`project project--${project.accent}`}
+      className={`project project--${project.accent}${open ? ' is-open' : ''}`}
       initial="hidden"
       whileInView="visible"
       viewport={inView}
       variants={stagger()}
     >
       <div className="project__text">
-        <m.p className="eyebrow mono" variants={reveal}>
-          {String(index + 1).padStart(2, '0')} · {t(project.kicker)}
-        </m.p>
+        <Kicker project={project} index={index} />
         <m.h3 className="project__name" variants={reveal}>
           {project.name}
         </m.h3>
@@ -115,27 +168,32 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {t(project.summary)}
         </m.p>
         {project.body.map((b, i) => (
-          <m.p key={i} className="muted" variants={reveal}>
+          <m.p key={i} className="muted project__detail" variants={reveal}>
             {t(b)}
           </m.p>
         ))}
-        <m.ul className="highlights" role="list" variants={reveal}>
+        <m.ul className="highlights project__detail" role="list" variants={reveal}>
           {project.highlights.map((h, i) => (
             <li key={i}>{t(h)}</li>
           ))}
         </m.ul>
-        <m.ul className="chips" role="list" variants={reveal}>
+        <m.ul className="chips project__detail" role="list" variants={reveal}>
           {project.tech.map((tech) => (
             <Chip key={tech}>{tech}</Chip>
           ))}
           <li className="mono muted project__period">{t(project.period)}</li>
         </m.ul>
-        {project.links && <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />}
+        {project.links && (
+          <div className="project__detail">
+            <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />
+          </div>
+        )}
       </div>
       {/* Remounted when motion is turned off so no scroll offset lingers. */}
-      <m.div key={String(still)} className="project__visual" style={still ? undefined : { y }}>
+      <m.div key={String(still)} className="project__visual project__detail" style={still ? undefined : { y }}>
         {project.id === 'linearium' ? <LinearPlayground /> : <SignalViz />}
       </m.div>
+      <DetailsToggle project={project} open={open} onToggle={toggle} />
     </m.article>
   )
 }
@@ -148,12 +206,13 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 30%'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
   const image = project.image!
+  const { open, toggle } = useDetails(project, ref)
 
   return (
     <m.article
       ref={ref}
       id={project.id}
-      className={`project project--feature project--${project.accent}`}
+      className={`project project--feature project--${project.accent}${open ? ' is-open' : ''}`}
       initial="hidden"
       whileInView="visible"
       viewport={inView}
@@ -180,9 +239,7 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
       </m.div>
       <div className="project__cols">
         <div className="project__text">
-          <m.p className="eyebrow mono" variants={reveal}>
-            {String(index + 1).padStart(2, '0')} · {t(project.kicker)}
-          </m.p>
+          <Kicker project={project} index={index} />
           <m.h3 className="project__name" variants={reveal}>
             {project.name}
           </m.h3>
@@ -190,12 +247,12 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
             {t(project.summary)}
           </m.p>
           {project.body.map((b, i) => (
-            <m.p key={i} className="muted" variants={reveal}>
+            <m.p key={i} className="muted project__detail" variants={reveal}>
               {t(b)}
             </m.p>
           ))}
         </div>
-        <div>
+        <div className="project__detail">
           {project.steps && (
             <>
               <m.h4 className="steps__title mono" variants={reveal}>
@@ -228,6 +285,7 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
           {project.links && <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />}
         </div>
       </div>
+      <DetailsToggle project={project} open={open} onToggle={toggle} />
     </m.article>
   )
 }

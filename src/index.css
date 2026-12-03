@@ -1385,8 +1385,18 @@ main:focus {
 }
 
 /* Only used on phones — see the 640px breakpoint. */
-.projects__more {
+.projects__more,
+.project__toggle {
   display: none;
+}
+
+.pin {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.pin svg {
+  rotate: 35deg;
 }
 
 .gallery__more {
@@ -1790,6 +1800,12 @@ main:focus {
   }
   .projects:not(.is-expanded) > .project:nth-child(n + 3) {
     display: none;
+  }
+  .project:not(.is-open) .project__detail {
+    display: none;
+  }
+  .project__toggle {
+    display: block;
   }
   .projects__more {
     display: flex;
