@@ -1,4 +1,6 @@
 # Cloudflare Pages / Netlify response headers.
+# NOTE: GitHub Pages ignores this file — the CSP that actually applies there is the <meta> tag built from
+# src/lib/head.ts (contentSecurityPolicy); keep the two in sync.
 # style-src needs 'unsafe-inline': the stylesheet is inlined at build time and motion renders style="" attributes.
 # The JSON-LD <script type="application/ld+json"> is a data block, so script-src doesn't apply to it.
 /*

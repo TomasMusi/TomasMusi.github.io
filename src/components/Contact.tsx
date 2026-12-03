@@ -1,6 +1,7 @@
 import { AnimatePresence, m, useInView } from 'motion/react'
 import { useRef, useState } from 'react'
 import { education, profile, skills, ui } from '../content'
+import { emailAddress, useEmail } from '../lib/email'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
@@ -64,10 +65,11 @@ export function Skills() {
 export function Contact() {
   const { t } = useLang()
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const email = useEmail()
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email)
+      await navigator.clipboard.writeText(emailAddress())
       setStatus('copied')
       setTimeout(() => setStatus('idle'), 1800)
     } catch {
@@ -83,8 +85,9 @@ export function Contact() {
         <m.p className="contact__text" variants={reveal}>
           {t(ui.contactText)}
         </m.p>
-        <m.a href={`mailto:${profile.email}`} className="contact__email" variants={reveal}>
-          {profile.email}
+        {/* Becomes a real mailto link once the page is interactive; before that (and without JS) it is plain text. */}
+        <m.a href={email ? `mailto:${email}` : undefined} className="contact__email" variants={reveal}>
+          {email ?? `${profile.email.user} (${t(ui.emailAt)}) ${profile.email.domain}`}
         </m.a>
         <m.div className="contact__row" variants={reveal}>
           <m.button

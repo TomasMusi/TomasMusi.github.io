@@ -17,7 +17,9 @@ export const profile = {
     en: 'Technology has always been a part of who I am. These days I spend most of my free time building projects with Arduino and Raspberry Pi. Outside of tech, I train wrestling and Brazilian Jiu-Jitsu (BJJ).',
   } as T,
   location: { cs: 'Brno, Česko', en: 'Brno, Czech Republic' } as T,
-  email: 'tomas.musilmt@gmail.com',
+  // Kept in two parts and only joined in the browser (lib/email.ts), so the full address never appears
+  // in the HTML or as one string in the bundle for address harvesters to pick up.
+  email: { user: 'tomas.musilmt', domain: 'gmail.com' },
   github: 'https://github.com/TomasMusi',
   linkedin: 'https://www.linkedin.com/in/tom%C3%A1%C5%A1-musil-82755537b/',
   cv: '/Tomas_Musil_CV.pdf',
@@ -503,6 +505,7 @@ export const ui = {
   },
   copy: { cs: 'Kopírovat e-mail', en: 'Copy email' },
   copied: { cs: 'Zkopírováno', en: 'Copied' },
+  emailAt: { cs: 'zavináč', en: 'at' },
   copyFailed: { cs: 'Kopírování se nepovedlo — napiš mi přímo na e-mail výše.', en: "Couldn't copy — just use the email address above." },
   skip: { cs: 'Přeskočit na obsah', en: 'Skip to content' },
   scroll: { cs: 'Posunout dolů', en: 'Scroll down' },

@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { headTags } from './src/lib/head.ts'
+import { contentSecurityPolicy, headTags } from './src/lib/head.ts'
 
 // Inline the (small) stylesheet into index.html so first paint doesn't wait on an extra request.
 function inlineCss(): Plugin {
@@ -48,7 +48,9 @@ function preloadAssets(): Plugin {
         // instead of only after it has downloaded and run.
         ...names.filter((name) => /motion-features.*\.js$/.test(name)).map((name) => `<link rel="modulepreload" crossorigin href="/${name}" />`),
       ]
-      html.source = String(html.source).replace('<!--app-head-->', `<!--app-head-->\n    ${links.join('\n    ')}`)
+      html.source = String(html.source)
+        .replace('<!--csp-->', `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy}" />`)
+        .replace('<!--app-head-->', `<!--app-head-->\n    ${links.join('\n    ')}`)
     },
   }
 }
