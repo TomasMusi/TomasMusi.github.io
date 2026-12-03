@@ -2,7 +2,6 @@ import { m, useScroll, useSpring } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { langNames, ui } from '../content'
 import { useLang } from '../lib/lang'
-import { motionTokens } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
 import { langPath } from '../lib/head'
 
@@ -51,12 +50,7 @@ export function Nav() {
   }, [menuOpen])
 
   return (
-    <m.header
-      className={`nav ${scrolled ? 'nav--scrolled' : ''}`}
-      initial={{ y: -motionTokens.distance.xl, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: motionTokens.duration.slow, ease: motionTokens.easing.out, delay: 0.2 }}
-    >
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       {/* Remount on toggle so the spring's last value doesn't linger. */}
       <m.div key={still ? 'still' : 'live'} className="nav__progress" style={{ scaleX: still ? scrollYProgress : smooth }} aria-hidden />
       <a href="#top" className="nav__logo" aria-label="TM — Tomáš Musil">
@@ -122,6 +116,6 @@ export function Nav() {
           ))}
         </div>
       </div>
-    </m.header>
+    </header>
   )
 }

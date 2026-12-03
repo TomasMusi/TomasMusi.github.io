@@ -26,19 +26,33 @@ function inlineCss(): Plugin {
 
 // Preload the fonts the hero paints with. Their file names are hashed, so they can only be found here.
 // latin-ext is included for Bricolage because the name in the h1 ("Tomáš") needs it.
-const preloadedFonts = [/bricolage-grotesque-latin-wght-normal/, /bricolage-grotesque-latin-ext-wght-normal/, /geist-latin-wght-normal/]
+const preloadedFonts = [
+  /bricolage-grotesque-latin-wght-normal/,
+  /bricolage-grotesque-latin-ext-wght-normal/,
+  /geist-latin-wght-normal/,
+  /geist-mono-latin-wght-normal/,
+]
+// Only the Czech page has latin-ext characters (ě, š, č, ř…) in its body and mono text above the fold.
+// scripts/prerender.mjs drops `data-lang` links from the other language's page.
+const preloadedFontsCs = [/geist-latin-ext-wght-normal/, /geist-mono-latin-ext-wght-normal/]
 
-function preloadFonts(): Plugin {
+function preloadAssets(): Plugin {
   return {
-    name: 'preload-fonts',
+    name: 'preload-assets',
     apply: 'build',
     enforce: 'post',
     generateBundle(_, bundle) {
       const html = Object.values(bundle).find((f) => f.fileName === 'index.html')
       if (!html || html.type !== 'asset') return
-      const links = Object.keys(bundle)
-        .filter((name) => name.endsWith('.woff2') && preloadedFonts.some((re) => re.test(name)))
-        .map((name) => `<link rel="preload" as="font" type="font/woff2" href="/${name}" crossorigin />`)
+      const names = Object.keys(bundle)
+      const fonts = (patterns: RegExp[]) => names.filter((name) => name.endsWith('.woff2') && patterns.some((re) => re.test(name)))
+      const links = [
+        ...fonts(preloadedFonts).map((name) => `<link rel="preload" as="font" type="font/woff2" href="/${name}" crossorigin />`),
+        ...fonts(preloadedFontsCs).map((name) => `<link rel="preload" as="font" type="font/woff2" href="/${name}" crossorigin data-lang="cs" />`),
+        // The animation features are a dynamic import of the entry chunk; fetch them in parallel with it
+        // instead of only after it has downloaded and run.
+        ...names.filter((name) => /motion-features.*\.js$/.test(name)).map((name) => `<link rel="modulepreload" crossorigin href="/${name}" />`),
+      ]
       html.source = String(html.source).replace('<!--app-head-->', `<!--app-head-->\n    ${links.join('\n    ')}`)
     },
   }
@@ -58,5 +72,5 @@ function devHead(siteUrl: string): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), inlineCss(), preloadFonts(), devHead(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '')],
+  plugins: [react(), inlineCss(), preloadAssets(), devHead(loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? '')],
 }))

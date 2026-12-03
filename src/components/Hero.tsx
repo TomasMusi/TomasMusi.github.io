@@ -1,5 +1,5 @@
 import { m, useInView, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { profile, ui } from '../content'
 import { useLang } from '../lib/lang'
 import { motionTokens } from '../lib/motion'
@@ -15,13 +15,9 @@ function wavePath(width: number, height: number, cycles: number, amp: number) {
   return pts.join(' ')
 }
 
-const letter = {
-  hidden: { y: '110%' },
-  visible: (i: number) => ({
-    y: '0%',
-    transition: { delay: 0.35 + i * 0.04, duration: motionTokens.duration.slower, ease: motionTokens.easing.out },
-  }),
-}
+// The entrance (name, eyebrow, intro, portrait, waves) is CSS-only — see "hero entrance" in index.css —
+// so it plays from first paint instead of waiting for the JS bundle. `--i` staggers the delay.
+const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 export function Hero() {
   const { t } = useLang()
@@ -37,6 +33,7 @@ export function Hero() {
   const rect = useRef<DOMRect | null>(null)
   const portraitRef = useRef<HTMLDivElement>(null)
   const portraitVisible = useInView(portraitRef)
+  const idle = portraitVisible ? '' : ' is-idle'
 
   // Mouse-only parallax. The rect is cached on enter so pointermove never forces a layout read.
   const onEnter = (e: React.PointerEvent<HTMLElement>) => {
@@ -60,29 +57,21 @@ export function Hero() {
     <section id="top" className="hero" onPointerEnter={onEnter} onPointerMove={onMove} onPointerLeave={onLeave}>
       <m.svg className="hero__wave" viewBox="0 0 1440 400" preserveAspectRatio="none" style={{ x: waveX }} aria-hidden>
         {[0, 1, 2].map((i) => (
-          <m.path
+          <path
             key={i}
             d={wavePath(1440, 400, 2.5 + i * 0.75, 120 - i * 34)}
+            pathLength={1}
             fill="none"
             stroke={i === 0 ? 'var(--accent)' : 'var(--line-strong)'}
             strokeWidth={i === 0 ? 2 : 1}
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 2.4, delay: 0.2 + i * 0.25, ease: motionTokens.easing.smooth }}
+            style={order(i)}
           />
         ))}
       </m.svg>
 
       <div className="hero__inner container">
         <div className="hero__text">
-          <m.p
-            className="eyebrow"
-            initial={{ opacity: 0, y: motionTokens.distance.sm }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: motionTokens.duration.slow }}
-          >
-            {t(profile.location)}
-          </m.p>
+          <p className="eyebrow hero__eyebrow">{t(profile.location)}</p>
 
           <h1 className="hero__name">
             <span className="sr-only">{profile.name}</span>
@@ -90,27 +79,17 @@ export function Hero() {
               <span key={word} className="hero__line" aria-hidden>
                 {[...word].map((ch, i) => (
                   <span key={i} className="hero__clip">
-                    <m.span
-                      className={w === 1 ? 'hero__char hero__char--accent' : 'hero__char'}
-                      variants={letter}
-                      initial="hidden"
-                      animate="visible"
-                      custom={w * first.length + i}
-                    >
+                    <span className={w === 1 ? 'hero__char hero__char--accent' : 'hero__char'} style={order(w * first.length + i)}>
                       {ch}
-                    </m.span>
+                    </span>
                   </span>
                 ))}
               </span>
             ))}
           </h1>
 
-          <m.div
-            // Transform-only entrance: the intro paragraph is the LCP element, so it must never start at opacity 0.
-            initial={{ y: motionTokens.distance.md }}
-            animate={{ y: 0 }}
-            transition={{ delay: 0.5, duration: motionTokens.duration.slow, ease: motionTokens.easing.smooth }}
-          >
+          {/* Transform-only entrance: the intro paragraph is the LCP element, so it must never start at opacity 0. */}
+          <div className="hero__body">
             <p className="hero__role mono">{t(profile.role)}</p>
             <p className="hero__intro">{t(profile.intro)}</p>
             <div className="hero__cta">
@@ -140,21 +119,19 @@ export function Hero() {
                 </a>
               </span>
             </div>
-          </m.div>
+          </div>
         </div>
 
         <m.div
           ref={portraitRef}
-          className={`hero__portrait ${portraitVisible ? '' : 'is-idle'}`}
+          className="hero__portrait"
           style={{ x: portraitX, y: portraitY }}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: motionTokens.duration.slower, ease: motionTokens.easing.out }}
         >
-          <div className="orbit orbit--outer" aria-hidden>
+          {/* `is-idle` pauses the infinite spin off-screen. It sits on the orbits, not the portrait, so it can't pause the CSS entrance. */}
+          <div className={`orbit orbit--outer${idle}`} aria-hidden>
             <span className="orbit__sat" />
           </div>
-          <div className="orbit orbit--inner" aria-hidden>
+          <div className={`orbit orbit--inner${idle}`} aria-hidden>
             <span className="orbit__sat orbit__sat--mint" />
           </div>
           <img
@@ -170,17 +147,10 @@ export function Hero() {
         </m.div>
       </div>
 
-      <m.a
-        href="#work"
-        className="hero__scroll mono"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-        aria-label={`scroll — ${t(ui.scroll)}`}
-      >
+      <a href="#work" className="hero__scroll mono" aria-label={`scroll — ${t(ui.scroll)}`}>
         <span className="hero__scroll-line" aria-hidden />
         scroll
-      </m.a>
+      </a>
     </section>
   )
 }

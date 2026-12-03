@@ -12,6 +12,8 @@ for (const [lang, file] of Object.entries(pages)) {
   // Function replacements, so a `$&` etc. in the content can't be read as a replacement pattern.
   const html = template
     .replace('<html lang="cs">', `<html lang="${lang}">`)
+    // Language-specific preloads (vite.config.ts): keep this language's, drop the others.
+    .replace(/^[ \t]*<link[^>]* data-lang="(\w+)"[^>]*>\n/gm, (link, l) => (l === lang ? link.replace(' data-lang="' + l + '"', '') : ''))
     .replace('<!--app-head-->', () => ssr.headTags(lang, site))
     .replace('<!--app-html-->', () => ssr.render(lang))
   await mkdir(file.slice(0, file.lastIndexOf('/')), { recursive: true })

@@ -1,9 +1,10 @@
-import { m, useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { m, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, useState } from 'react'
 import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type T } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
+import { galleryPhoto, shapeOf, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { SectionHead } from './Section'
 
 // `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
@@ -20,6 +21,14 @@ const rakathonStack: StackItem[] = [
   { src: 'teamwork', rotate: 4, x: 22 },
   { src: 'finalists', rotate: -2, x: 0 },
 ]
+
+// Rendered width of a stack photo (object-fit: cover, so the box height can decide it): the box is
+// 72% × 78% of the stack on desktop/tablet and 56% × 70% of a 300px stack up to 640px.
+const stackSizes: Record<Shape, string> = {
+  wide: '(max-width: 640px) 450px, 732px',
+  regular: '(max-width: 640px) 320px, (max-width: 960px) 72vw, 520px',
+  tall: '(max-width: 640px) 200px, (max-width: 960px) 72vw, 370px',
+}
 
 function PhotoStack({ photos, label }: { photos: StackItem[]; label: T }) {
   const { t } = useLang()
@@ -58,10 +67,13 @@ function StackPhoto({
   const r = useTransform(spread, [0, 1], [0, rotate])
   const tx = useTransform(spread, [0, 1], [0, x * 4])
   const ty = useTransform(spread, [0, 1], [40, i * 18])
+  const photo = galleryPhoto(src)
   return (
     <m.img
       className="stack__photo"
       src={`/media/${src}-sm.webp`}
+      srcSet={photo && thumbSrcSet(photo)}
+      sizes={photo && stackSizes[shapeOf(photo)]}
       alt=""
       loading="lazy"
       decoding="async"
@@ -78,6 +90,8 @@ function Video({ src, poster, width, height, label, caption }: VideoProps) {
   const { t } = useLang()
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
+  // <video poster> can't be lazy-loaded natively, so it is only set once the video is near the viewport.
+  const near = useInView(ref, { once: true, margin: '600px' })
 
   const play = () => {
     const v = ref.current
@@ -97,7 +111,7 @@ function Video({ src, poster, width, height, label, caption }: VideoProps) {
         <video
           ref={ref}
           src={src}
-          poster={poster}
+          poster={near ? poster : undefined}
           preload="none"
           playsInline
           width={width}

@@ -1,9 +1,10 @@
 import { AnimatePresence, m } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { gallery, ui, type Photo } from '../content'
+import { gallery, ui } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, springs } from '../lib/motion'
+import { shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { SectionHead } from './Section'
 
 function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
@@ -105,17 +106,8 @@ function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => vo
 // (2 rows × 3 on desktop, 3 rows × 2 on mobile); the tall/wide layout only applies to the full gallery.
 const PREVIEW_COUNT = 6
 
-// Every photo has a "-sm" and a smaller "-xs" thumbnail (scripts/gallery-thumbs.sh) so phones and the
-// collapsed grid don't download 1280px images for ~200px cells. Widths in px, per tile shape.
-type Shape = 'regular' | 'tall' | 'wide'
-const SM_SIZE: Record<Shape, [number, number]> = { regular: [720, 480], tall: [480, 720], wide: [1280, 600] }
-const XS_WIDTH: Record<Shape, number> = { regular: 480, tall: 360, wide: 760 }
-
 // How wide the image renders. Cells are 220px tall (3 columns, max 360px wide) on desktop and 160px tall
 // (2 columns) up to 640px; with object-fit: cover the cell height can decide the width, hence the floors.
-const shapeOf = (p: Photo): Shape => (p.tall ? 'tall' : p.wide ? 'wide' : 'regular')
-const smSize = (p: Photo) => p.sm ?? SM_SIZE[shapeOf(p)]
-
 function sizes(shape: Shape, spansTwoColumns: boolean) {
   if (shape === 'wide' && spansTwoColumns) return '(max-width: 640px) calc(100vw - 32px), min(732px, 62vw)'
   if (shape === 'wide') return '(max-width: 640px) 342px, 470px'
@@ -161,7 +153,7 @@ export function Gallery() {
             <button type="button" onClick={() => setOpen(i)} aria-haspopup="dialog">
               <img
                 src={`/media/${p.src}-sm.webp`}
-                srcSet={`/media/${p.src}-xs.webp ${XS_WIDTH[shapeOf(p)]}w, /media/${p.src}-sm.webp ${smSize(p)[0]}w`}
+                srcSet={thumbSrcSet(p)}
                 sizes={sizes(shapeOf(p), expanded)}
                 alt={t(p.alt)}
                 loading="lazy"

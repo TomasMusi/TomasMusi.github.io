@@ -1514,6 +1514,90 @@ main:focus {
   border-top: 1px solid var(--line);
 }
 
+/* ---------- hero entrance ---------- */
+
+/* CSS-only, so it plays from first paint instead of waiting for the JS bundle. The base styles are the
+   end state and `backwards` holds the first keyframe during the delay. `translate` / `scale` are used
+   rather than `transform` so they never fight the transforms motion sets inline (parallax). */
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes enter-shift {
+  from {
+    translate: 0 16px;
+  }
+}
+@keyframes enter-drop {
+  from {
+    opacity: 0;
+    translate: 0 -64px;
+  }
+}
+@keyframes enter-char {
+  from {
+    translate: 0 110%;
+  }
+}
+@keyframes enter-pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes enter-draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+}
+
+.nav {
+  animation: enter-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+.hero__eyebrow {
+  animation: enter-rise 0.6s ease 0.2s backwards;
+}
+.hero__char {
+  animation: enter-char 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--i, 0) * 0.04s) backwards;
+}
+.hero__body {
+  animation: enter-shift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+}
+.hero__portrait {
+  animation: enter-pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+}
+.hero__wave path {
+  stroke-dasharray: 1;
+  animation: enter-draw 2.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--i, 0) * 0.25s) backwards;
+}
+.hero__scroll {
+  animation: enter-fade 0.4s ease 1.6s backwards;
+}
+
+/* With motion reduced or paused the entrance is skipped outright (no delayed pop-in). */
+[data-motion='off'] :is(.nav, .hero__eyebrow, .hero__char, .hero__body, .hero__portrait, .hero__wave path, .hero__scroll) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .hero__eyebrow,
+  .hero__char,
+  .hero__body,
+  .hero__portrait,
+  .hero__wave path,
+  .hero__scroll {
+    animation: none;
+  }
+}
+
 /* Infinite decorative animations stop while off-screen, and everywhere when the visitor pauses motion. */
 .is-idle,
 .is-idle *,
