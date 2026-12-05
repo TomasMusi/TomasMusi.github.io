@@ -9,8 +9,8 @@ export const profile = {
     en: 'Interested in desktop apps, embedded systems & ML/AI.',
   } as T,
   intro: {
-    cs: 'Student IT střední školy s praxí full-stack vývojáře. Pracuji hlavně s C#/.NET, Reactem a TypeScriptem a aktuálně stavím AI agenty, kteří automatizují právní workflow. Nejradši mám C#, a mimo web mě nejvíc baví embedded systémy.',
-    en: 'IT high school student with hands-on experience as a full-stack developer, working mainly with C#/.NET, React and TypeScript. Currently building AI agents that automate legal workflows. C# is my favourite, and outside of the web I have a strong interest in embedded systems.',
+    cs: 'Student IT střední školy s praxí full-stack vývojáře. Pracuji hlavně s C#/.NET, Reactem a TypeScriptem a aktuálně stavím AI agenty, kteří automatizují právní workflow. Nejvíc mě ale táhne zdravotnictví: na hackathonech stavím nástroje, které lékařům šetří čas.',
+    en: 'IT high school student with hands-on experience as a full-stack developer, working mainly with C#/.NET, React and TypeScript. Currently building AI agents that automate legal workflows. What draws me most is healthcare: at hackathons I build tools that save doctors time.',
   } as T,
   about: {
     cs: 'Technologie ke mně patřily odjakživa. Většinu volného času dnes trávím stavěním projektů s Arduinem a Raspberry Pi. Mimo techniku trénuji zápas a brazilské jiu-jitsu (BJJ).',
@@ -585,8 +585,8 @@ export const meta = {
     en: 'Tomáš Musil — Full-Stack & Backend Developer (Brno)',
   } as T,
   description: {
-    cs: 'Tomáš Musil, full-stack a backend vývojář z Brna. C#/.NET, React, TypeScript, embedded systémy a AI agenti pro právní praxi.',
-    en: 'Tomáš Musil, full-stack and backend developer from Brno. C#/.NET, React, TypeScript, embedded systems and AI agents for legal work.',
+    cs: 'Tomáš Musil, full-stack a backend vývojář z Brna. C#/.NET, React, TypeScript, embedded systémy, AI agenti pro právní praxi a technologie pro zdravotnictví.',
+    en: 'Tomáš Musil, full-stack and backend developer from Brno. C#/.NET, React, TypeScript, embedded systems, AI agents for legal work and healthcare technology.',
   } as T,
   ogImageAlt: { cs: 'Tomáš Musil, full-stack vývojář', en: 'Tomáš Musil, full-stack developer' } as T,
 }
