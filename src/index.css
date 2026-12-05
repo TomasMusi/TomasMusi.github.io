@@ -1683,6 +1683,11 @@ main:focus {
     order: -1;
     width: min(52vw, 220px);
   }
+  /* Stacked layout: photos always come before the text, even where the markup has them second. */
+  .feature > .stack,
+  .feature > .video {
+    order: -1;
+  }
   .project:nth-child(even) .project__visual {
     order: 0;
   }
