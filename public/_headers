@@ -2,9 +2,10 @@
 # NOTE: GitHub Pages ignores this file — the CSP that actually applies there is the <meta> tag built from
 # src/lib/head.ts (contentSecurityPolicy); keep the two in sync.
 # style-src needs 'unsafe-inline': the stylesheet is inlined at build time and motion renders style="" attributes.
+# The 'sha256-…' in script-src is the inline frame guard from vite.config.ts (the build fails if it goes stale).
 # The JSON-LD <script type="application/ld+json"> is a data block, so script-src doesn't apply to it.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-LP737eIQiNFWsUHTyZCYHgZo0ACM9BwI0ROO7A+5Pho='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

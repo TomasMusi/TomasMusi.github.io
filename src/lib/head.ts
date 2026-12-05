@@ -1,22 +1,26 @@
 import { meta, profile, projects, skills, type Lang, type Project } from '../content.ts'
 
 // Content-Security-Policy for the <meta http-equiv> tag (build only: the dev server needs inline scripts
-// and a websocket). GitHub Pages can't send response headers, so this is the only place it can live;
-// `frame-ancestors` is not allowed in a meta policy and is left to public/_headers on hosts that read it.
+// and a websocket). GitHub Pages can't send response headers, so this is the only place it can live.
+// `frame-ancestors` is not allowed in a meta policy: public/_headers sets it on hosts that read that file,
+// and the inline frame guard in vite.config.ts stands in for it everywhere else — `inlineScriptHashes`
+// lets exactly that script run ('sha256-…' sources), nothing else inline.
 // style-src needs 'unsafe-inline': the stylesheet is inlined and motion writes style="" attributes.
-export const contentSecurityPolicy = [
-  "default-src 'none'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self'",
-  "font-src 'self'",
-  "media-src 'self'",
-  "connect-src 'self'",
-  "manifest-src 'self'",
-  "base-uri 'none'",
-  "form-action 'none'",
-  "object-src 'none'",
-].join('; ')
+export const contentSecurityPolicy = (inlineScriptHashes: string[] = []) =>
+  [
+    "default-src 'none'",
+    ["script-src 'self'", ...inlineScriptHashes.map((h) => `'${h}'`)].join(' '),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self'",
+    "font-src 'self'",
+    "media-src 'self'",
+    "connect-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ')
 
 export const langPath: Record<Lang, string> = { cs: '/', en: '/en/' }
 export const locale: Record<Lang, string> = { cs: 'cs_CZ', en: 'en_US' }

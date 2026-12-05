@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { contentSecurityPolicy, headTags, routeFromPath } from './src/lib/head.ts'
@@ -22,6 +24,17 @@ function inlineCss(): Plugin {
       html.source = source
     },
   }
+}
+
+// Clickjacking guard for hosts that can't send `frame-ancestors` / X-Frame-Options (GitHub Pages): when the
+// page is loaded inside a frame, try to break out of it and hide the document either way. It is inline so it
+// runs before anything paints; the CSP allows it by hash. A frame sandboxed without scripts still shows the
+// page (nothing but a response header can stop that), but then it's a static page with nothing to hijack.
+const frameGuard = `if(self!==top){try{top.location=self.location}catch(e){}document.documentElement.style.display='none'}`
+const frameGuardHash = `sha256-${createHash('sha256').update(frameGuard).digest('base64')}`
+// public/_headers repeats the policy for hosts that read it; a stale hash there would block the guard.
+if (!readFileSync('public/_headers', 'utf8').includes(`'${frameGuardHash}'`)) {
+  throw new Error(`public/_headers: script-src must contain '${frameGuardHash}' (the frame guard in vite.config.ts changed)`)
 }
 
 // Preload the fonts the hero paints with. Their file names are hashed, so they can only be found here.
@@ -49,7 +62,7 @@ function preloadAssets(): Plugin {
         ...names.filter((name) => /motion-features.*\.js$/.test(name)).map((name) => `<link rel="modulepreload" crossorigin href="/${name}" />`),
       ]
       html.source = String(html.source)
-        .replace('<!--csp-->', `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy}" />`)
+        .replace('<!--csp-->', `<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy([frameGuardHash])}" />\n    <script>${frameGuard}</script>`)
         .replace('<!--app-head-->', `<!--app-head-->\n    ${links.join('\n    ')}`)
     },
   }
