@@ -2,12 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { langFromPath } from './lib/lang'
+import { routeFromPath } from './lib/head'
 
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App lang={langFromPath(location.pathname)} />
+    <App {...routeFromPath(location.pathname)} />
   </StrictMode>
 )
 

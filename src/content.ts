@@ -526,6 +526,10 @@ export const ui = {
   },
   team: { cs: 'Tým', en: 'Team' },
   education: { cs: 'Vzdělání', en: 'Education' },
+  // `{name}` is replaced with the project's name.
+  projectPage: { cs: 'Stránka projektu {name}', en: '{name} project page' },
+  allProjects: { cs: 'Všechny projekty', en: 'All projects' },
+  otherProjects: { cs: 'Další projekty', en: 'More projects' },
   allCompetitions: { cs: 'Všechny soutěže', en: 'All competitions' },
   moreAbout: { cs: 'Víc o projektu Pill sken', en: 'More about Pill sken' },
   moreAboutMira: { cs: 'Víc o projektu MIRA', en: 'More about MIRA' },

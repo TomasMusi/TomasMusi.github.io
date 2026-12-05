@@ -1,6 +1,7 @@
 import { m, useScroll, useTransform } from 'motion/react'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { projects, ui, type Project } from '../content'
+import { langPath, pagePath, projectVisual } from '../lib/head'
 import { useLang } from '../lib/lang'
 import { inView, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
@@ -117,33 +118,47 @@ function DetailsToggle({ project, open, onToggle }: { project: Project; open: bo
   )
 }
 
-// The logo is at most 420px wide (see .project__logo).
-const LOGO_SIZES = '(max-width: 640px) calc(100vw - 100px), 420px'
+// `page`: the card is the whole content of the project's own page — its name is the h1, everything is
+// shown from the first paint (no reveal or scroll effects, no "Show more") and it doesn't link to itself.
+type CardProps = { project: Project; index: number; page?: boolean }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+const revealOnScroll = { initial: 'hidden', whileInView: 'visible', viewport: inView } as const
+const shownAtOnce = { initial: false } as const
+
+function PageLink({ project }: { project: Project }) {
+  const { t, lang } = useLang()
+  return (
+    <m.a href={pagePath(lang, project.id)} className="btn feature__link" variants={reveal}>
+      {t(ui.projectPage).replace('{name}', project.name)} <span aria-hidden>→</span>
+    </m.a>
+  )
+}
+
+function ProjectCard({ project, index, page }: CardProps) {
   const { t } = useLang()
   const { still } = useMotionPref()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [60, -60])
-  const { open, toggle } = useDetails(project, ref)
+  const details = useDetails(project, ref)
+  const open = page || details.open
+  const Name = page ? m.h1 : m.h3
   const logo = project.logo
+  const visual = projectVisual(project)
 
   return (
     <m.article
       ref={ref}
       id={project.id}
       className={`project project--${project.accent}${logo ? ' project--logo' : ''}${open ? ' is-open' : ''}`}
-      initial="hidden"
-      whileInView="visible"
-      viewport={inView}
+      {...(page ? shownAtOnce : revealOnScroll)}
       variants={stagger()}
     >
       <div className="project__text">
         <Kicker project={project} index={index} />
-        <m.h3 className="project__name" variants={reveal}>
+        <Name className="project__name" variants={reveal}>
           {project.name}
-        </m.h3>
+        </Name>
         <m.p className="project__summary" variants={reveal}>
           {t(project.summary)}
         </m.p>
@@ -168,22 +183,28 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />
           </div>
         )}
+        {!page && (
+          <div className="project__detail">
+            <PageLink project={project} />
+          </div>
+        )}
       </div>
       {/* Remounted when motion is turned off so no scroll offset lingers. */}
       {/* A logo stays visible in the collapsed phone card; the interactive illustration is a detail. */}
-      <m.div key={String(still)} className={`project__visual${logo ? '' : ' project__detail'}`} style={still ? undefined : { y }}>
+      <m.div key={String(still)} className={`project__visual${logo ? '' : ' project__detail'}`} style={still || page ? undefined : { y }}>
         {logo ? (
           <picture>
-            <source type="image/avif" srcSet={`/media/${logo.src}-sm.avif ${logo.width / 2}w, /media/${logo.src}.avif ${logo.width}w`} sizes={LOGO_SIZES} />
+            <source type="image/avif" srcSet={visual!.avif} sizes={visual!.sizes} />
             <img
               className="project__logo"
-              src={`/media/${logo.src}.webp`}
-              srcSet={`/media/${logo.src}-sm.webp ${logo.width / 2}w, /media/${logo.src}.webp ${logo.width}w`}
-              sizes={LOGO_SIZES}
+              src={visual!.src}
+              srcSet={visual!.webp}
+              sizes={visual!.sizes}
               alt={t(logo.alt)}
               width={logo.width}
               height={logo.height}
-              loading="lazy"
+              loading={page ? 'eager' : 'lazy'}
+              fetchPriority={page ? 'high' : undefined}
               decoding="async"
             />
           </picture>
@@ -191,46 +212,45 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <LinearPlayground />
         )}
       </m.div>
-      <DetailsToggle project={project} open={open} onToggle={toggle} />
+      {!page && <DetailsToggle project={project} open={open} onToggle={details.toggle} />}
     </m.article>
   )
 }
 
 // Wide layout for projects with a real screenshot: image on top, story left, step-by-step flow right.
-function FeatureProjectCard({ project, index }: { project: Project; index: number }) {
+function FeatureProjectCard({ project, index, page }: CardProps) {
   const { t } = useLang()
   const { still } = useMotionPref()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 30%'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
   const image = project.image!
-  const { open, toggle } = useDetails(project, ref)
+  const visual = projectVisual(project)!
+  const details = useDetails(project, ref)
+  const open = page || details.open
+  const Name = page ? m.h1 : m.h3
+  const StepsTitle = page ? m.h2 : m.h4
 
   return (
     <m.article
       ref={ref}
       id={project.id}
       className={`project project--feature project--${project.accent}${open ? ' is-open' : ''}`}
-      initial="hidden"
-      whileInView="visible"
-      viewport={inView}
+      {...(page ? shownAtOnce : revealOnScroll)}
       variants={stagger()}
     >
-      <m.div key={String(still)} className="project__shot" style={still ? undefined : { scale }}>
+      <m.div key={String(still)} className="project__shot" style={still || page ? undefined : { scale }}>
         <picture>
-          <source
-            type="image/avif"
-            srcSet={`/media/${image.src}-sm.avif 800w, /media/${image.src}.avif 1600w`}
-            sizes="(max-width: 1200px) 100vw, 1100px"
-          />
+          <source type="image/avif" srcSet={visual.avif} sizes={visual.sizes} />
           <img
-            src={`/media/${image.src}.webp`}
-            srcSet={`/media/${image.src}-sm.webp 800w, /media/${image.src}.webp 1600w`}
-            sizes="(max-width: 1200px) 100vw, 1100px"
+            src={visual.src}
+            srcSet={visual.webp}
+            sizes={visual.sizes}
             alt={t(image.alt)}
             width={1600}
             height={900}
-            loading="lazy"
+            loading={page ? 'eager' : 'lazy'}
+            fetchPriority={page ? 'high' : undefined}
             decoding="async"
           />
         </picture>
@@ -238,9 +258,9 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
       <div className="project__cols">
         <div className="project__text">
           <Kicker project={project} index={index} />
-          <m.h3 className="project__name" variants={reveal}>
+          <Name className="project__name" variants={reveal}>
             {project.name}
-          </m.h3>
+          </Name>
           <m.p className="project__summary" variants={reveal}>
             {t(project.summary)}
           </m.p>
@@ -253,9 +273,9 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
         <div className="project__detail">
           {project.steps && (
             <>
-              <m.h4 className="steps__title mono" variants={reveal}>
+              <StepsTitle className="steps__title mono" variants={reveal}>
                 {t(ui.howItWorks)}
-              </m.h4>
+              </StepsTitle>
               <m.ol className="steps" role="list" variants={stagger()}>
                 {project.steps.map((step, i) => (
                   <m.li key={i} variants={reveal}>
@@ -281,10 +301,49 @@ function FeatureProjectCard({ project, index }: { project: Project; index: numbe
             <li className="mono muted project__period">{t(project.period)}</li>
           </m.ul>
           {project.links && <RefLinks links={project.links.map((l) => ({ ...l, label: t(l.label) }))} />}
+          {!page && <PageLink project={project} />}
         </div>
       </div>
-      <DetailsToggle project={project} open={open} onToggle={toggle} />
+      {!page && <DetailsToggle project={project} open={open} onToggle={details.toggle} />}
     </m.article>
+  )
+}
+
+// A project's own page (`/projekty/<id>/`): the same card as on the home page, a way back and links to
+// the other projects.
+export function ProjectPage({ project }: { project: Project }) {
+  const { t, lang } = useLang()
+  const home = langPath[lang]
+  const Card = project.image ? FeatureProjectCard : ProjectCard
+  return (
+    <div className="project-page container">
+      <a className="project-page__back mono" href={`${home}#projects`}>
+        <span aria-hidden>←</span> {t(ui.allProjects)}
+      </a>
+      <div className="projects">
+        <Card project={project} index={projects.indexOf(project)} page />
+      </div>
+      <nav className="project-page__more" aria-labelledby="more-projects">
+        <h2 id="more-projects" className="mono">
+          {t(ui.otherProjects)}
+        </h2>
+        <ul role="list">
+          {projects
+            .filter((p) => p !== project)
+            .map((p) => (
+              <li key={p.id}>
+                <a href={pagePath(lang, p.id)}>
+                  <strong>{p.name}</strong>
+                  <span className="muted">{t(p.kicker)}</span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </nav>
+      <a className="btn btn--primary" href={`${home}#contact`}>
+        {t(ui.contactMe)} <span aria-hidden>→</span>
+      </a>
+    </div>
   )
 }
 

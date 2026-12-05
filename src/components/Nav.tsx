@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react'
 import { langNames, ui } from '../content'
 import { useLang } from '../lib/lang'
 import { useMotionPref } from '../lib/motion-pref'
-import { langPath } from '../lib/head'
+import { pagePath } from '../lib/head'
 
 const links = ['work', 'projects', 'hackathons', 'gallery', 'contact'] as const
 
 export function Nav() {
-  const { lang, setLang, t } = useLang()
+  const { lang, setLang, t, project, home } = useLang()
   const { paused, togglePaused, still } = useMotionPref()
   const { scrollYProgress } = useScroll()
   const smooth = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 })
@@ -53,7 +53,7 @@ export function Nav() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       {/* Remount on toggle so the spring's last value doesn't linger. */}
       <m.div key={still ? 'still' : 'live'} className="nav__progress" style={{ scaleX: still ? scrollYProgress : smooth }} aria-hidden />
-      <a href="#top" className="nav__logo" aria-label="TM — Tomáš Musil">
+      <a href={home || '#top'} className="nav__logo" aria-label="TM — Tomáš Musil">
         <span className="nav__logo-mark">TM</span>
       </a>
       <nav aria-label={t(ui.primaryNav)}>
@@ -71,7 +71,7 @@ export function Nav() {
           {links.map((id) => (
             <li key={id}>
               <a
-                href={`#${id}`}
+                href={`${home}#${id}`}
                 className={active === id ? 'is-active' : ''}
                 aria-current={active === id ? 'location' : undefined}
                 onClick={() => setMenuOpen(false)}
@@ -100,7 +100,7 @@ export function Nav() {
           {(['cs', 'en'] as const).map((l) => (
             <a
               key={l}
-              href={langPath[l]}
+              href={pagePath(l, project?.id)}
               hrefLang={l}
               lang={l}
               aria-current={lang === l ? 'true' : undefined}

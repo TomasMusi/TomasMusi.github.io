@@ -958,6 +958,7 @@ main:focus {
 }
 
 .steps__title {
+  line-height: 1.6;
   color: var(--red);
   font-weight: 500;
   text-transform: uppercase;
@@ -1109,6 +1110,71 @@ main:focus {
   width: min(100%, 420px);
   height: auto;
   filter: invert(0.93);
+}
+
+/* Moving between pages shouldn't replay the nav's entrance: it is already there for the visitor. */
+body:has(.project-page) .nav {
+  animation: none;
+}
+
+/* A project's own page: the card under the fixed nav, a way back and the other projects. */
+.project-page {
+  padding-block: 120px clamp(64px, 8vw, 104px);
+}
+
+.project-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+
+.project-page__back:hover {
+  color: var(--ink);
+}
+
+.project-page__more {
+  margin: clamp(40px, 6vw, 72px) 0 32px;
+}
+
+.project-page__more h2 {
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.project-page__more ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-page__more a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.project-page__more a:hover strong {
+  color: var(--accent);
+}
+
+.project-page__more strong {
+  transition: color 0.2s;
 }
 
 /* ---------- hackathons ---------- */

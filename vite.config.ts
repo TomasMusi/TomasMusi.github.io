@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { contentSecurityPolicy, headTags } from './src/lib/head.ts'
+import { contentSecurityPolicy, headTags, routeFromPath } from './src/lib/head.ts'
 
 // Inline the (small) stylesheet into index.html so first paint doesn't wait on an extra request.
 function inlineCss(): Plugin {
@@ -61,8 +61,8 @@ function devHead(siteUrl: string): Plugin {
     name: 'dev-head',
     apply: 'serve',
     transformIndexHtml(html, ctx) {
-      const lang = /^\/en(\/|$)/.test(ctx.originalUrl ?? ctx.path) ? 'en' : 'cs'
-      return html.replace('<html lang="cs">', `<html lang="${lang}">`).replace('<!--app-head-->', () => headTags(lang, siteUrl))
+      const { lang, projectId } = routeFromPath((ctx.originalUrl ?? ctx.path).replace(/[?#].*$/, ''))
+      return html.replace('<html lang="cs">', `<html lang="${lang}">`).replace('<!--app-head-->', () => headTags(lang, siteUrl, projectId))
     },
   }
 }
