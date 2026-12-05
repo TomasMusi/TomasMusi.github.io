@@ -1,6 +1,7 @@
 import { m, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, useState } from 'react'
 import { attHack2026, awards, hackJakBrno, juniorHack, rakathon, ui, type FeatureLink, type T } from '../content'
+import { pagePath } from '../lib/head'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
@@ -148,7 +149,7 @@ function FeatureLinks({ links }: { links: FeatureLink[] }) {
 }
 
 export function Hackathons() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   return (
     <section id="hackathons" className="section container">
       <SectionHead index="03" title={t(ui.sections.hackathons)} />
@@ -169,7 +170,7 @@ export function Hackathons() {
             {t(ui.team)}: {hackJakBrno.team}
           </m.p>
           <FeatureLinks links={hackJakBrno.links} />
-          <m.a href="#mira" className="btn feature__link" variants={reveal}>
+          <m.a href={pagePath(lang, 'mira')} className="btn feature__link" variants={reveal}>
             {t(ui.moreAboutMira)} <span aria-hidden>→</span>
           </m.a>
         </div>
@@ -190,7 +191,7 @@ export function Hackathons() {
             {t(ui.team)}: {rakathon.team}
           </m.p>
           <FeatureLinks links={rakathon.links} />
-          <m.a href="#pillsken" className="btn feature__link" variants={reveal}>
+          <m.a href={pagePath(lang, 'pillsken')} className="btn feature__link" variants={reveal}>
             {t(ui.moreAbout)} <span aria-hidden>→</span>
           </m.a>
         </div>
