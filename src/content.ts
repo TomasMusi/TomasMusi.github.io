@@ -526,6 +526,7 @@ export const ui = {
   },
   team: { cs: 'Tým', en: 'Team' },
   education: { cs: 'Vzdělání', en: 'Education' },
+  allCompetitions: { cs: 'Všechny soutěže', en: 'All competitions' },
   moreAbout: { cs: 'Víc o projektu Pill sken', en: 'More about Pill sken' },
   moreAboutMira: { cs: 'Víc o projektu MIRA', en: 'More about MIRA' },
   photoStackHjb: { cs: 'Fotky z Hack jak Brno 2026: zahájení, přednáška a konzultace', en: 'Photos from Hack jak Brno 2026: the opening, a talk and a consultation' },

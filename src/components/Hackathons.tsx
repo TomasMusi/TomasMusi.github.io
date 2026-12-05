@@ -236,16 +236,6 @@ export function Hackathons() {
           <m.p className="team mono" variants={reveal}>
             {t(ui.team)}: {juniorHack.team}
           </m.p>
-
-          <m.ul className="awards" role="list" variants={stagger(0.1)}>
-            {awards.map((a) => (
-              <m.li key={`${a.name}-${a.year}`} variants={reveal}>
-                <span className="awards__name">{a.name}</span>
-                <span className="awards__result">{a.result ? t(a.result) : ''}</span>
-                <span className="mono muted">{a.year ?? ''}</span>
-              </m.li>
-            ))}
-          </m.ul>
         </div>
         <Video
           src="/media/att-hackathon.mp4"
@@ -255,6 +245,24 @@ export function Hackathons() {
           label={ui.videoLabel}
           caption={ui.videoCaption}
         />
+      </m.div>
+
+      <m.div className="awards-block" initial="hidden" whileInView="visible" viewport={inView} variants={stagger()}>
+        <m.p className="eyebrow mono" variants={reveal}>
+          <span className="dot" aria-hidden /> {t(ui.allCompetitions)}
+        </m.p>
+        <m.ul className="awards" role="list" variants={stagger(0.1)}>
+          {awards.map((a) => {
+            const detail = a.result ?? a.note
+            return (
+              <m.li key={`${a.name}-${a.year}`} variants={reveal}>
+                <span className="awards__name">{a.name}</span>
+                <span className="awards__result">{detail ? t(detail) : ''}</span>
+                <span className="mono muted">{a.year ?? ''}</span>
+              </m.li>
+            )
+          })}
+        </m.ul>
       </m.div>
     </section>
   )

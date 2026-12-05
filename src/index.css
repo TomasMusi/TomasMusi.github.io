@@ -156,10 +156,12 @@ h3 {
   line-height: 1.05;
   margin: 0;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 p {
   margin: 0 0 1em;
+  text-wrap: pretty;
 }
 
 ::selection {
@@ -464,6 +466,26 @@ main:focus {
   color: var(--muted);
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
+}
+
+/* Invisible extension of the tap target to 44px; the visible control keeps its size. */
+.motion-toggle,
+.lang a {
+  position: relative;
+}
+
+.motion-toggle::after,
+.lang a::after {
+  content: '';
+  position: absolute;
+}
+
+.motion-toggle::after {
+  inset: -4px;
+}
+
+.lang a::after {
+  inset: -9px 0;
 }
 
 .motion-toggle:hover,
@@ -1218,10 +1240,14 @@ main:focus {
   margin-top: 14px;
 }
 
+.awards-block .eyebrow {
+  margin-bottom: 0;
+}
+
 .awards {
   list-style: none;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 20px 0 0;
   border-top: 1px solid var(--line);
 }
 
@@ -1232,11 +1258,6 @@ main:focus {
   align-items: baseline;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
-  transition: padding 0.25s;
-}
-
-.awards li:hover {
-  padding-left: 10px;
 }
 
 .awards__name {
