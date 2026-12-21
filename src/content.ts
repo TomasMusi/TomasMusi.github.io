@@ -436,7 +436,7 @@ export const attHack2026 = {
 }
 
 export const juniorHack = {
-  title: { cs: 'Junior HackAthon 2025', en: 'Junior HackAthon 2025' },
+  title: { cs: 'AT&T Hackathon Junior 2025', en: 'AT&T Hackathon Junior 2025' },
   body: {
     cs: 'Skvělá zkušenost plná inspirace, intenzivního učení a týmové spolupráce. Výzva, ale i příležitost posunout naše dovednosti na další úroveň.',
     en: 'A great experience full of inspiration, intense learning and teamwork. A challenge, but also a chance to push our skills to the next level.',

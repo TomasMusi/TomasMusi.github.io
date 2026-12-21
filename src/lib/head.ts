@@ -153,7 +153,7 @@ function structuredData(lang: Lang, site: string, project?: Project) {
           ],
         },
         work(project),
-        { '@type': 'Person', '@id': `${site}/#person`, name: profile.name, url: `${site}/`, sameAs: [profile.github, profile.linkedin] },
+        { '@type': 'Person', '@id': `${site}/#person`, name: profile.name, alternateName: 'Tomas Musil', url: `${site}/`, sameAs: [profile.github, profile.linkedin] },
       ],
     }
   }
@@ -161,11 +161,13 @@ function structuredData(lang: Lang, site: string, project?: Project) {
   const person = {
     '@type': 'Person',
     name: profile.name,
+    // Without diacritics too, as people usually type it.
+    alternateName: 'Tomas Musil',
     jobTitle: profile.role[lang],
     description: meta.description[lang],
     address: { '@type': 'PostalAddress', addressLocality: 'Brno', addressCountry: 'CZ' },
     worksFor: { '@type': 'Organization', name: 'HAVEL & PARTNERS' },
-    alumniOf: { '@type': 'EducationalOrganization', name: 'EDUCAnet Brno' },
+    affiliation: { '@type': 'EducationalOrganization', name: 'EDUCAnet Brno', url: 'https://brno.educanet.cz/' },
     knowsAbout: skills.flatMap((g) => g.items),
     sameAs: [profile.github, profile.linkedin],
   }
