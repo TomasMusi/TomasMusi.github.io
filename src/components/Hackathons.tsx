@@ -5,7 +5,7 @@ import { pagePath } from '../lib/head'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
-import { avif, galleryPhoto, shapeOf, thumbSrcSet, type Shape } from '../lib/thumbs'
+import { avif, galleryPhoto, shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { RefLinks, SectionHead } from './Section'
 
 // `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
@@ -77,6 +77,8 @@ function StackPhoto({
         src={`/media/${src}-sm.webp`}
         srcSet={photo && thumbSrcSet(photo)}
         sizes={photo && stackSizes[shapeOf(photo)]}
+        width={photo && smSize(photo)[0]}
+        height={photo && smSize(photo)[1]}
         alt=""
         loading="lazy"
         decoding="async"

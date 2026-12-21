@@ -377,7 +377,7 @@ export const awards: Award[] = [
     note: { cs: 'Výzva PillGaze', en: 'PillGaze challenge' },
   },
   { name: 'ExxonMobil', year: '2026' },
-  { name: 'Samsung Solve for Tomorrow', year: '2026' },
+  { name: 'Samsung Innovation Sprint', year: '2026' },
   { name: 'AT&T Hackathon Junior', year: '2025' },
 ]
 
