@@ -9,12 +9,13 @@ import { meta, profile, projects, skills, type Lang, type Project } from '../con
 export const contentSecurityPolicy = (inlineScriptHashes: string[] = []) =>
   [
     "default-src 'none'",
-    ["script-src 'self'", ...inlineScriptHashes.map((h) => `'${h}'`)].join(' '),
+    ["script-src 'self' https://www.googletagmanager.com", ...inlineScriptHashes.map((h) => `'${h}'`)].join(' '),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self'",
+    // Google Analytics (loaded only after consent, see components/Consent.tsx).
+    "img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com",
     "font-src 'self'",
     "media-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",

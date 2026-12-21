@@ -5,6 +5,7 @@ import { emailAddress, useEmail } from '../lib/email'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
+import { Consent } from './Consent'
 import { GitHubIcon, LinkedInIcon } from './Hero'
 import { Chip, SectionHead } from './Section'
 
@@ -140,6 +141,7 @@ export function Footer() {
       <span suppressHydrationWarning>
         © {new Date().getFullYear()} {profile.name}
       </span>
+      <Consent />
     </footer>
   )
 }

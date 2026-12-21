@@ -575,6 +575,35 @@ export const ui = {
   photoStack: { cs: 'Fotky z Rakathonu 2026: pitch, práce v týmu a finalisté na pódiu', en: 'Photos from Rakathon 2026: pitching, teamwork and the finalists on stage' },
   videoLabel: { cs: 'Video z AT&T Hackathonu Junior 2025 — odpočet do konce, bez řeči', en: 'Video from AT&T Hackathon Junior 2025 — the final countdown, no speech' },
   portraitAlt: { cs: 'Tomáš Musil — portrét', en: 'Tomáš Musil — portrait' },
+  consent: {
+    text: {
+      cs: 'Smím měřit návštěvnost přes Google Analytics? Ukládá cookies a data posílá Googlu. Bez souhlasu se nic nenačte.',
+      en: 'May I measure visits with Google Analytics? It stores cookies and sends data to Google. Nothing loads without your consent.',
+    },
+    accept: { cs: 'Povolit', en: 'Allow' },
+    reject: { cs: 'Odmítnout', en: 'Reject' },
+    settings: { cs: 'Nastavení cookies', en: 'Cookie settings' },
+    more: { cs: 'Více o ochraně soukromí', en: 'More about privacy' },
+    // Shown inside the banner (GDPR art. 13). The contact line gets the e-mail address appended.
+    privacy: [
+      {
+        cs: 'Správce: Tomáš Musil, Brno. Zpracovatel: Google Ireland Limited (Google Analytics 4).',
+        en: 'Controller: Tomáš Musil, Brno. Processor: Google Ireland Limited (Google Analytics 4).',
+      },
+      {
+        cs: 'Účel: statistika návštěvnosti webu. Právní základ: tvůj souhlas (čl. 6 odst. 1 písm. a GDPR), který můžeš kdykoli odvolat v „Nastavení cookies“ v patičce.',
+        en: 'Purpose: website visit statistics. Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time via “Cookie settings” in the footer.',
+      },
+      {
+        cs: 'Data: navštívené stránky, typ zařízení a prohlížeče, přibližná poloha, odkud jsi přišel a identifikátor v cookies (_ga, až 2 roky). IP adresu Google Analytics 4 neukládá. Data mohou být předána do USA v rámci EU-US Data Privacy Framework. Statistiky se uchovávají 2 měsíce.',
+        en: 'Data: pages visited, device and browser type, approximate location, referrer and a cookie identifier (_ga, up to 2 years). Google Analytics 4 does not store IP addresses. Data may be transferred to the US under the EU-US Data Privacy Framework. Statistics are kept for 2 months.',
+      },
+      {
+        cs: 'Máš právo na přístup, výmaz, omezení zpracování a stížnost u ÚOOÚ (uoou.gov.cz). Kontakt:',
+        en: 'You have the right to access, erasure, restriction and to lodge a complaint with the Czech DPA (uoou.gov.cz). Contact:',
+      },
+    ] as T[],
+  },
 }
 
 export const langNames: T = { cs: 'Čeština', en: 'English' }
