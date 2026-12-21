@@ -1,0 +1,22 @@
+# Tomáš Musil
+
+> Tomáš Musil (also written Tomas Musil), full-stack and backend developer and IT student from Brno, Czech Republic. C#/.NET, React, TypeScript, embedded systems, AI agents for legal work and healthcare technology. Works at HAVEL & PARTNERS, studies at EDUCAnet Brno.
+
+The site is in Czech (default) and English. Every page has both versions.
+
+## Profile
+
+- [Home (EN)](https://tomasmusi.github.io/en/): CV, skills, projects, hackathons and contact
+- [Domů (CZ)](https://tomasmusi.github.io/): the same profile in Czech
+
+## Projects
+
+- [MIRA](https://tomasmusi.github.io/en/projects/mira/): checks every prostate MRI series before it is sent to PACS and reports problems to the radiographer while the patient is still in the scanner. Built at Hack jak Brno 2026.
+- [Pill sken](https://tomasmusi.github.io/en/projects/pillsken/): uses AI to turn a photo of a medicine box or a handwritten note into a clear medication list for the doctor. Built at Rakathon 2026.
+- [YSpace · CIMER](https://tomasmusi.github.io/en/projects/yspace/): student satellite research and development at the Faculty of Electrical Engineering and Communication, Brno University of Technology.
+- [Lineárium](https://tomasmusi.github.io/en/projects/linearium/): mathematical functions turned into a game for schools. A past project.
+
+## Elsewhere
+
+- [GitHub](https://github.com/TomasMusi)
+- [LinkedIn](https://www.linkedin.com/in/tom%C3%A1%C5%A1-musil-82755537b/)
