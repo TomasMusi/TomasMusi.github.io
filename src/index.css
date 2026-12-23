@@ -260,6 +260,13 @@ main:focus {
   background: var(--mint);
 }
 
+/* Placeholder surface until the photo loads (the gallery has its own). */
+.hero__portrait img,
+.project__shot img,
+.stack__photo {
+  background: var(--surface-2);
+}
+
 /* ---------- buttons & chips ---------- */
 
 .btn {
