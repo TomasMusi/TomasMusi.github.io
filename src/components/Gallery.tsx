@@ -172,7 +172,7 @@ export function Gallery() {
                 />
               </picture>
               <span className="gallery__caption" aria-hidden>
-                {t(p.alt)}
+                <span>{t(p.alt)}</span>
               </span>
             </button>
           </m.li>

@@ -19,54 +19,59 @@
         display: grid;
         place-items: center;
         padding: 24px;
-        background: #0c0d0b;
-        color: #eceae2;
-        font: 1rem/1.6 system-ui, sans-serif;
+        background: hsl(90 8.3% 4.7%);
+        color: hsl(48 20.8% 90.6%);
+        font: 1rem/1.5 system-ui, sans-serif;
       }
       main {
         max-width: 560px;
       }
       .code {
         margin: 0;
-        font: 0.78rem ui-monospace, monospace;
+        font: 0.75rem/1.25rem ui-monospace, monospace;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #ff6a2b;
+        color: hsl(17.8 100% 58.4%);
       }
       h1 {
         margin: 12px 0 16px;
-        font-size: clamp(2.2rem, 8vw, 3.6rem);
-        line-height: 1.05;
+        font-size: clamp(2.25rem, 8vw, 3.5rem);
+        line-height: 1.125;
       }
       p {
         margin: 0 0 8px;
-        color: #9b9c91;
+        color: hsl(65.5 5.3% 59%);
       }
       nav {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 28px;
+        margin-top: 32px;
       }
       a {
         display: inline-flex;
         align-items: center;
-        min-height: 46px;
-        padding: 0 20px;
+        min-height: 48px;
+        padding: 0 24px;
         border-radius: 999px;
-        border: 1px solid #3a3e35;
+        border: 1px solid hsl(86.7 7.8% 22.5%);
         color: inherit;
         font-weight: 500;
         text-decoration: none;
       }
-      a:hover,
+      a:active,
       a:focus-visible {
-        border-color: #eceae2;
+        border-color: hsl(48 20.8% 90.6%);
+      }
+      @media (hover: hover) {
+        a:hover {
+          border-color: hsl(48 20.8% 90.6%);
+        }
       }
       a.primary {
-        background: #ff6a2b;
-        border-color: #ff6a2b;
-        color: #0c0d0b;
+        background: hsl(17.8 100% 58.4%);
+        border-color: hsl(17.8 100% 58.4%);
+        color: hsl(90 8.3% 4.7%);
       }
     </style>
   </head>
