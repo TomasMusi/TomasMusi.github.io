@@ -13,6 +13,6 @@ awk '/^export const gallery/{on=1; next} on && /^\]/{exit} on' src/content.ts |
     elif [[ $line == *"tall: true"* ]]; then width=360
     else width=480
     fi
-    vipsthumbnail "$media/$src-sm.webp" --size "${width}x" -o "$PWD/$media/$src-xs.webp[Q=72,strip]" 2> >(grep -v openslide >&2)
+    vipsthumbnail "$media/$src-sm.webp" --size "${width}x" -o "$PWD/$media/$src-xs.webp[Q=88,strip]" 2> >(grep -v openslide >&2)
     echo "$src-xs.webp (${width}w)"
   done
