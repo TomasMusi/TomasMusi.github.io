@@ -1,10 +1,10 @@
 import { AnimatePresence, m } from 'motion/react'
-import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { gallery, ui } from '../content'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, springs } from '../lib/motion'
-import { avif, shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
+import { shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { SectionHead } from './Section'
 
 function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => void; onStep: (d: number) => void }) {
@@ -13,11 +13,9 @@ function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => vo
   const photo = gallery[index]
   const position = `${String(index + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`
 
-  // Warm the cache for the neighbours so stepping doesn't show an empty frame — in whichever format
-  // the browser picked for the current photo (AVIF, or the WebP fallback).
-  const warmNeighbours = (e: SyntheticEvent<HTMLImageElement>) => {
-    const ext = e.currentTarget.currentSrc.endsWith('.avif') ? 'avif' : 'webp'
-    for (const d of [1, -1]) new Image().src = `/media/${gallery[(index + d + gallery.length) % gallery.length].src}.${ext}`
+  // Warm the cache for the neighbours so stepping doesn't show an empty frame.
+  const warmNeighbours = () => {
+    for (const d of [1, -1]) new Image().src = `/media/${gallery[(index + d + gallery.length) % gallery.length].src}.webp`
   }
 
   useEffect(() => {
@@ -80,10 +78,7 @@ function Lightbox({ index, onClose, onStep }: { index: number; onClose: () => vo
             exit={{ opacity: 0, scale: motionTokens.scale.press, y: -motionTokens.distance.sm }}
             transition={springs.gentle}
           >
-            <picture>
-              <source type="image/avif" srcSet={`/media/${photo.src}.avif`} />
-              <img src={`/media/${photo.src}.webp`} alt={t(photo.alt)} decoding="async" onLoad={warmNeighbours} />
-            </picture>
+            <img src={`/media/${photo.src}.webp`} alt={t(photo.alt)} decoding="async" onLoad={warmNeighbours} />
             <figcaption className="mono" aria-hidden>
               {position} — {t(photo.alt)}
             </figcaption>
@@ -158,19 +153,16 @@ export function Gallery() {
             transition={{ duration: motionTokens.duration.slow, ease: motionTokens.easing.smooth, delay: (i % 3) * 0.08 }}
           >
             <button type="button" onClick={() => setOpen(i)} aria-haspopup="dialog">
-              <picture>
-                <source type="image/avif" srcSet={avif(thumbSrcSet(p))} sizes={sizes(shapeOf(p), expanded)} />
-                <img
-                  src={`/media/${p.src}-sm.webp`}
-                  srcSet={thumbSrcSet(p)}
-                  sizes={sizes(shapeOf(p), expanded)}
-                  alt={t(p.alt)}
-                  loading="lazy"
-                  decoding="async"
-                  width={smSize(p)[0]}
-                  height={smSize(p)[1]}
-                />
-              </picture>
+              <img
+                src={`/media/${p.src}-sm.webp`}
+                srcSet={thumbSrcSet(p)}
+                sizes={sizes(shapeOf(p), expanded)}
+                alt={t(p.alt)}
+                loading="lazy"
+                decoding="async"
+                width={smSize(p)[0]}
+                height={smSize(p)[1]}
+              />
               <span className="gallery__caption" aria-hidden>
                 <span>{t(p.alt)}</span>
               </span>

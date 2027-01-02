@@ -134,19 +134,16 @@ export function Hero() {
           <div className={`orbit orbit--inner${idle}`} aria-hidden>
             <span className="orbit__sat orbit__sat--mint" />
           </div>
-          <picture>
-            <source type="image/avif" srcSet="/media/portrait-sm.avif 360w, /media/portrait.avif 600w" sizes="(max-width: 960px) 163px, 310px" />
-            <img
-              src="/media/portrait.webp"
-              srcSet="/media/portrait-sm.webp 360w, /media/portrait.webp 600w"
-              sizes="(max-width: 960px) 163px, 310px"
-              alt={t(ui.portraitAlt)}
-              width={600}
-              height={600}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
+          <img
+            src="/media/portrait.webp"
+            srcSet="/media/portrait-sm.webp 360w, /media/portrait.webp 600w"
+            sizes="(max-width: 960px) 163px, 310px"
+            alt={t(ui.portraitAlt)}
+            width={600}
+            height={600}
+            fetchPriority="high"
+            decoding="async"
+          />
         </m.div>
       </div>
 

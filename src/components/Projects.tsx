@@ -193,21 +193,18 @@ function ProjectCard({ project, index, page }: CardProps) {
       {/* A logo stays visible in the collapsed phone card; the interactive illustration is a detail. */}
       <m.div key={String(still)} className={`project__visual${logo ? '' : ' project__detail'}`} style={still || page ? undefined : { y }}>
         {logo ? (
-          <picture>
-            <source type="image/avif" srcSet={visual!.avif} sizes={visual!.sizes} />
-            <img
-              className="project__logo"
-              src={visual!.src}
-              srcSet={visual!.webp}
-              sizes={visual!.sizes}
-              alt={t(logo.alt)}
-              width={logo.width}
-              height={logo.height}
-              loading={page ? 'eager' : 'lazy'}
-              fetchPriority={page ? 'high' : undefined}
-              decoding="async"
-            />
-          </picture>
+          <img
+            className="project__logo"
+            src={visual!.src}
+            srcSet={visual!.srcSet}
+            sizes={visual!.sizes}
+            alt={t(logo.alt)}
+            width={logo.width}
+            height={logo.height}
+            loading={page ? 'eager' : 'lazy'}
+            fetchPriority={page ? 'high' : undefined}
+            decoding="async"
+          />
         ) : (
           <LinearPlayground />
         )}
@@ -240,20 +237,17 @@ function FeatureProjectCard({ project, index, page }: CardProps) {
       variants={stagger()}
     >
       <m.div key={String(still)} className="project__shot" style={still || page ? undefined : { scale }}>
-        <picture>
-          <source type="image/avif" srcSet={visual.avif} sizes={visual.sizes} />
-          <img
-            src={visual.src}
-            srcSet={visual.webp}
-            sizes={visual.sizes}
-            alt={t(image.alt)}
-            width={1600}
-            height={900}
-            loading={page ? 'eager' : 'lazy'}
-            fetchPriority={page ? 'high' : undefined}
-            decoding="async"
-          />
-        </picture>
+        <img
+          src={visual.src}
+          srcSet={visual.srcSet}
+          sizes={visual.sizes}
+          alt={t(image.alt)}
+          width={1600}
+          height={900}
+          loading={page ? 'eager' : 'lazy'}
+          fetchPriority={page ? 'high' : undefined}
+          decoding="async"
+        />
       </m.div>
       <div className="project__cols">
         <div className="project__text">

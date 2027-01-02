@@ -5,7 +5,7 @@ import { pagePath } from '../lib/head'
 import { useLang } from '../lib/lang'
 import { inView, motionTokens, reveal, stagger } from '../lib/motion'
 import { useMotionPref } from '../lib/motion-pref'
-import { avif, galleryPhoto, shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
+import { galleryPhoto, shapeOf, smSize, thumbSrcSet, type Shape } from '../lib/thumbs'
 import { RefLinks, SectionHead } from './Section'
 
 // `position` moves the crop (object-position) when the subject isn't in the centre of the photo.
@@ -70,23 +70,20 @@ function StackPhoto({
   const ty = useTransform(spread, [0, 1], [40, i * 18])
   const photo = galleryPhoto(src)
   return (
-    <picture>
-      {photo && <source type="image/avif" srcSet={avif(thumbSrcSet(photo))} sizes={stackSizes[shapeOf(photo)]} />}
-      <m.img
-        className="stack__photo"
-        src={`/media/${src}-sm.webp`}
-        srcSet={photo && thumbSrcSet(photo)}
-        sizes={photo && stackSizes[shapeOf(photo)]}
-        width={photo && smSize(photo)[0]}
-        height={photo && smSize(photo)[1]}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        style={{ rotate: r, x: tx, y: ty, zIndex: i, objectPosition: position }}
-        whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      />
-    </picture>
+    <m.img
+      className="stack__photo"
+      src={`/media/${src}-sm.webp`}
+      srcSet={photo && thumbSrcSet(photo)}
+      sizes={photo && stackSizes[shapeOf(photo)]}
+      width={photo && smSize(photo)[0]}
+      height={photo && smSize(photo)[1]}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      style={{ rotate: r, x: tx, y: ty, zIndex: i, objectPosition: position }}
+      whileHover={{ scale: 1.04, rotate: 0, zIndex: 10 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+    />
   )
 }
 

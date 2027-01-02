@@ -43,18 +43,18 @@ export function routeFromPath(path: string): Route {
 // Every prerendered page: the two home pages, then each project in both languages.
 export const routes: Route[] = (['cs', 'en'] as const).flatMap((lang) => [{ lang }, ...projects.map((p) => ({ lang, projectId: p.id }))])
 
-// The picture at the top of a project's card (screenshot or logo): one definition for the <picture> in
+// The picture at the top of a project's card (screenshot or logo): one definition for the <img> in
 // components/Projects.tsx and for the preload on the project's own page.
 export function projectVisual(p: Project) {
   if (p.image) {
-    const set = (ext: string) => `/media/${p.image!.src}-sm.${ext} 800w, /media/${p.image!.src}.${ext} 1600w`
-    return { src: `/media/${p.image.src}.webp`, avif: set('avif'), webp: set('webp'), sizes: '(max-width: 1200px) 100vw, 1100px' }
+    const srcSet = `/media/${p.image!.src}-sm.webp 800w, /media/${p.image!.src}.webp 1600w`
+    return { src: `/media/${p.image.src}.webp`, srcSet, sizes: '(max-width: 1200px) 100vw, 1100px' }
   }
   if (p.logo) {
     const { src, width } = p.logo
-    const set = (ext: string) => `/media/${src}-sm.${ext} ${width / 2}w, /media/${src}.${ext} ${width}w`
+    const srcSet = `/media/${src}-sm.webp ${width / 2}w, /media/${src}.webp ${width}w`
     // The logo is at most 420px wide (see .project__logo).
-    return { src: `/media/${src}.webp`, avif: set('avif'), webp: set('webp'), sizes: '(max-width: 640px) calc(100vw - 100px), 420px' }
+    return { src: `/media/${src}.webp`, srcSet, sizes: '(max-width: 640px) calc(100vw - 100px), 420px' }
   }
 }
 
@@ -105,10 +105,9 @@ export function headTags(lang: Lang, siteUrl = '', projectId?: string): string {
     )
   }
   // The project's picture is the largest thing above the fold on its page: fetch it before the JS runs.
-  // (Browsers without AVIF support skip this typed preload and use the WebP from the <picture>.)
   const visual = findProject(projectId) && projectVisual(findProject(projectId)!)
   if (visual) {
-    tags.push(`<link rel="preload" as="image" type="image/avif" imagesrcset="${esc(visual.avif)}" imagesizes="${esc(visual.sizes)}" fetchpriority="high" />`)
+    tags.push(`<link rel="preload" as="image" imagesrcset="${esc(visual.srcSet)}" imagesizes="${esc(visual.sizes)}" fetchpriority="high" />`)
   }
   tags.push(`<script type="application/ld+json">${JSON.stringify(structuredData(lang, site, findProject(projectId))).replace(/</g, '\\u003c')}</script>`)
   return tags.join('\n    ')
